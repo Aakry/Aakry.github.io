@@ -52,21 +52,14 @@
         <span data-en="Country" data-tr="Ülke">Country</span>
         <select id="food-country">
           <option value="" data-en="All countries" data-tr="Tüm ülkeler">All countries</option>
-          <option value="country1" data-en="Country 1" data-tr="Ülke 1">Country 1</option>
-          <option value="country2" data-en="Country 2" data-tr="Ülke 2">Country 2</option>
-          <option value="country3" data-en="Country 3" data-tr="Ülke 3">Country 3</option>
+          <option value="china" data-en="China" data-tr="Çin">China</option>
         </select>
       </label>
       <label class="food-filter">
         <span data-en="Restaurant" data-tr="Restoran">Restaurant</span>
         <select id="food-place">
           <option value="" data-en="All restaurants" data-tr="Tüm restoranlar">All restaurants</option>
-          <option value="place1" data-en="Restaurant 1" data-tr="Restoran 1">Restaurant 1</option>
-          <option value="place2" data-en="Restaurant 2" data-tr="Restoran 2">Restaurant 2</option>
-          <option value="place3" data-en="Restaurant 3" data-tr="Restoran 3">Restaurant 3</option>
-          <option value="place4" data-en="Restaurant 4" data-tr="Restoran 4">Restaurant 4</option>
-          <option value="place5" data-en="Restaurant 5" data-tr="Restoran 5">Restaurant 5</option>
-          <option value="place6" data-en="Restaurant 6" data-tr="Restoran 6">Restaurant 6</option>
+          <option value="haidilao-xian" data-en="Haidilao, Xi'an" data-tr="Haidilao, Xi'an">Haidilao, Xi'an</option>
         </select>
       </label>
       <label class="food-filter">
@@ -85,186 +78,34 @@
     <section class="food-section" aria-labelledby="by-others">
       <h2 id="by-others" data-en="cooked by someone else" data-tr="başkası tarafından yapıldı">cooked by someone else</h2>
       <div class="food-grid">
-
-        <button class="food-card" type="button" data-open="food1" data-country="country1" data-place="place1" data-cooked-by="others">
-          <img src="images/foodiko/food1-image1.jpg" alt="Food 1 image 1" width="400" height="220" onerror="this.style.display='none'">
+        <button class="food-card" type="button" data-open="haidilao-xian" data-country="china" data-place="haidilao-xian" data-cooked-by="others">
+          <img src="images/foodiko/haidilao-xian-bbq-thumb.jpg" alt="" width="400" height="220" loading="lazy">
           <span class="food-card-text">
-            <span class="card-place">Restaurant 1</span>
-            <span class="card-food">Food 1</span>
+            <span class="card-place" lang="en">Haidilao, Xi'an</span>
+            <span class="card-food" data-en="Grilled beef slices" data-tr="Izgara dana dilimleri">Grilled beef slices</span>
             <span class="card-tag" data-en="cooked by someone else" data-tr="başkası tarafından yapıldı">cooked by someone else</span>
           </span>
         </button>
-
-        <button class="food-card" type="button" data-open="food2" data-country="country2" data-place="place2" data-cooked-by="others">
-          <img src="images/foodiko/food2-image1.jpg" alt="Food 2 image 1" width="400" height="220" onerror="this.style.display='none'">
-          <span class="food-card-text">
-            <span class="card-place">Restaurant 2</span>
-            <span class="card-food">Food 2</span>
-            <span class="card-tag" data-en="cooked by someone else" data-tr="başkası tarafından yapıldı">cooked by someone else</span>
-          </span>
-        </button>
-
-        <button class="food-card" type="button" data-open="food3" data-country="country1" data-place="place3" data-cooked-by="others">
-          <img src="images/foodiko/food3-image1.jpg" alt="Food 3 image 1" width="400" height="220" onerror="this.style.display='none'">
-          <span class="food-card-text">
-            <span class="card-place">Restaurant 3</span>
-            <span class="card-food">Food 3</span>
-            <span class="card-tag" data-en="cooked by someone else" data-tr="başkası tarafından yapıldı">cooked by someone else</span>
-          </span>
-        </button>
-
       </div>
     </section>
- <!-- SECTION 2: cooked by me -->
-    <section class="food-section" aria-labelledby="by-me">
-      <h2 id="by-me" data-en="cooked by me" data-tr="benim tarafımdan yapıldı">cooked by me</h2>
-      <div class="food-grid">
 
-        <button class="food-card" type="button" data-open="food4" data-country="country1" data-place="place4" data-cooked-by="me">
-          <img src="images/foodiko/food4-image1.jpg" alt="Food 4 image 1" width="400" height="220" onerror="this.style.display='none'">
-          <span class="food-card-text">
-            <span class="card-place">Restaurant 4</span>
-            <span class="card-food">Food 4</span>
-            <span class="card-tag" data-en="cooked by me" data-tr="benim tarafımdan yapıldı">cooked by me</span>
-          </span>
-        </button>
+    <!-- SECTION 2: cooked by me. Add a section like the one above, with data-cooked-by="me", when there is a dish to show. -->
 
-        <button class="food-card" type="button" data-open="food5" data-country="country1" data-place="place5" data-cooked-by="me">
-          <img src="images/foodiko/food5-image1.jpg" alt="Food 5 image 1" width="400" height="220" onerror="this.style.display='none'">
-          <span class="food-card-text">
-            <span class="card-place">Restaurant 5</span>
-            <span class="card-food">Food 5</span>
-            <span class="card-tag" data-en="cooked by me" data-tr="benim tarafımdan yapıldı">cooked by me</span>
-          </span>
-        </button>
-
-        <button class="food-card" type="button" data-open="food6" data-country="country3" data-place="place6" data-cooked-by="me">
-          <img src="images/foodiko/food6-image1.jpg" alt="Food 6 image 1" width="400" height="220" onerror="this.style.display='none'">
-          <span class="food-card-text">
-            <span class="card-place">Restaurant 6</span>
-            <span class="card-food">Food 6</span>
-            <span class="card-tag" data-en="cooked by me" data-tr="benim tarafımdan yapıldı">cooked by me</span>
-          </span>
-        </button>
-
-      </div>
-    </section>
     <!-- POP-UP WINDOWS: one per food. Opened by the cards above. -->
-
-    <section class="window food-win" data-id="food4" hidden aria-labelledby="w-food4">
+    <section class="window food-win" data-id="haidilao-xian" hidden aria-labelledby="w-haidilao-xian">
       <div class="window-bar">
-        <span class="window-title">Food 4</span>
+        <span class="window-title" data-en="Grilled beef slices" data-tr="Izgara dana dilimleri">Grilled beef slices</span>
         <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
       </div>
       <div class="window-body">
-        <h2 id="w-food4"><span class="card-place">Restaurant 4</span> Food 4</h2>
-        <div class="gallery">
-          <figure><img src="images/foodiko/food4-image1.jpg" alt="Food 4 image 1" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food4-image2.jpg" alt="Food 4 image 2" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food4-image3.jpg" alt="Food 4 image 3" onerror="this.parentNode.style.display='none'"></figure>
-        </div>
+        <h2 id="w-haidilao-xian"><span class="card-place" lang="en">Haidilao, Xi'an</span> <span data-en="Grilled beef slices" data-tr="Izgara dana dilimleri">Grilled beef slices</span></h2>
+        <img class="picture-original" src="images/foodiko/haidilao-xian-bbq.jpg" alt="Two plates of raw marbled beef slices with parsley and three dipping sauces, ready for the grill" width="1200" height="1600" loading="lazy">
         <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
-        <p>Food 4 notes go here.</p>
+        <p data-en="Haidilao was the chain restaurant I wanted to visit most. We went to its grill section." data-tr="Haidilao en çok ziyaret etmek istediğim zincir restorandı. Izgara bölümüne gittik.">Haidilao was the chain restaurant I wanted to visit most. We went to its grill section.</p>
         <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
-        <p class="muted">Additional information for Food 4.</p>
+        <p class="muted" data-en="Xi'an, China · August 2026" data-tr="Xi'an, Çin · Ağustos 2026">Xi'an, China · August 2026</p>
       </div>
     </section>
-
-    <section class="window food-win" data-id="food5" hidden aria-labelledby="w-food5">
-      <div class="window-bar">
-        <span class="window-title">Food 5</span>
-        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
-      </div>
-      <div class="window-body">
-        <h2 id="w-food5"><span class="card-place">Restaurant 5</span> Food 5</h2>
-        <div class="gallery">
-          <figure><img src="images/foodiko/food5-image1.jpg" alt="Food 5 image 1" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food5-image2.jpg" alt="Food 5 image 2" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food5-image3.jpg" alt="Food 5 image 3" onerror="this.parentNode.style.display='none'"></figure>
-        </div>
-        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
-        <p>Food 5 notes go here.</p>
-        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
-        <p class="muted">Additional information for Food 5.</p>
-      </div>
-    </section>
-
-    <section class="window food-win" data-id="food6" hidden aria-labelledby="w-food6">
-      <div class="window-bar">
-        <span class="window-title">Food 6</span>
-        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
-      </div>
-      <div class="window-body">
-        <h2 id="w-food6"><span class="card-place">Restaurant 6</span> Food 6</h2>
-        <div class="gallery">
-          <figure><img src="images/foodiko/food6-image1.jpg" alt="Food 6 image 1" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food6-image2.jpg" alt="Food 6 image 2" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food6-image3.jpg" alt="Food 6 image 3" onerror="this.parentNode.style.display='none'"></figure>
-        </div>
-        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
-        <p>Food 6 notes go here.</p>
-        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
-        <p class="muted">Additional information for Food 6.</p>
-      </div>
-    </section>
-
-    <section class="window food-win" data-id="food1" hidden aria-labelledby="w-food1">
-      <div class="window-bar">
-        <span class="window-title">Food 1</span>
-        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
-      </div>
-      <div class="window-body">
-        <h2 id="w-food1"><span class="card-place">Restaurant 1</span> Food 1</h2>
-        <div class="gallery">
-          <figure><img src="images/foodiko/food1-image1.jpg" alt="Food 1 image 1" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food1-image2.jpg" alt="Food 1 image 2" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food1-image3.jpg" alt="Food 1 image 3" onerror="this.parentNode.style.display='none'"></figure>
-        </div>
-        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
-        <p>Food 1 notes go here.</p>
-        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
-        <p class="muted">Additional information for Food 1.</p>
-      </div>
-    </section>
-
-    <section class="window food-win" data-id="food2" hidden aria-labelledby="w-food2">
-      <div class="window-bar">
-        <span class="window-title">Food 2</span>
-        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
-      </div>
-      <div class="window-body">
-        <h2 id="w-food2"><span class="card-place">Restaurant 2</span> Food 2</h2>
-        <div class="gallery">
-          <figure><img src="images/foodiko/food2-image1.jpg" alt="Food 2 image 1" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food2-image2.jpg" alt="Food 2 image 2" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food2-image3.jpg" alt="Food 2 image 3" onerror="this.parentNode.style.display='none'"></figure>
-        </div>
-        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
-        <p>Food 2 notes go here.</p>
-        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
-        <p class="muted">Additional information for Food 2.</p>
-      </div>
-    </section>
-
-    <section class="window food-win" data-id="food3" hidden aria-labelledby="w-food3">
-      <div class="window-bar">
-        <span class="window-title">Food 3</span>
-        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
-      </div>
-      <div class="window-body">
-        <h2 id="w-food3"><span class="card-place">Restaurant 3</span> Food 3</h2>
-        <div class="gallery">
-          <figure><img src="images/foodiko/food3-image1.jpg" alt="Food 3 image 1" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food3-image2.jpg" alt="Food 3 image 2" onerror="this.parentNode.style.display='none'"></figure>
-          <figure><img src="images/foodiko/food3-image3.jpg" alt="Food 3 image 3" onerror="this.parentNode.style.display='none'"></figure>
-        </div>
-        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
-        <p>Food 3 notes go here.</p>
-        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
-        <p class="muted">Additional information for Food 3.</p>
-      </div>
-    </section>
-
   </main>
 
   <footer class="footer">
