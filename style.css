@@ -838,6 +838,14 @@ summary {
   .event-photo { float: none; width: 60%; margin: 0.6rem 0; }
 }
 
+.event-category {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  margin: 0 0 0.8rem;
+}
+
+.project-card + .event-category { margin-top: 1.8rem; }
+
 .further-title {
   font-family: var(--font-ui);
   font-size: 1rem;
