@@ -34,12 +34,21 @@
       <p data-en="a collection of food." data-tr="yemek koleksiyonu.">a collection of food.</p>
     </header>
 
-    <!-- View switch: grid or list. Applies to both sections. -->
-    <div class="view-switch" role="group" aria-label="View" data-en-label="View" data-tr-label="Görünüm">
-      <span class="view-label" data-en="view" data-tr="görünüm">view</span>
-      <div class="seg">
-        <button class="seg-btn" type="button" data-view="grid" aria-pressed="true" data-en="grid" data-tr="ızgara">grid</button>
-        <button class="seg-btn" type="button" data-view="list" aria-pressed="false" data-en="list" data-tr="liste">list</button>
+    <!-- Switches: grid/list view, and which section (cooked by someone else / by me) is shown. -->
+    <div class="food-switches">
+      <div class="view-switch" role="group" aria-label="View" data-en-label="View" data-tr-label="Görünüm">
+        <span class="view-label" data-en="view" data-tr="görünüm">view</span>
+        <div class="seg">
+          <button class="seg-btn" type="button" data-view="grid" aria-pressed="true" data-en="grid" data-tr="ızgara">grid</button>
+          <button class="seg-btn" type="button" data-view="list" aria-pressed="false" data-en="list" data-tr="liste">list</button>
+        </div>
+      </div>
+      <div class="view-switch" role="group" aria-label="Cooked by" data-en-label="Cooked by" data-tr-label="Yapan">
+        <span class="view-label" data-en="cooked by" data-tr="yapan">cooked by</span>
+        <div class="seg">
+          <button class="seg-btn cook-btn" type="button" data-cook="others" aria-pressed="true" data-en="someone else" data-tr="başkası">someone else</button>
+          <button class="seg-btn cook-btn" type="button" data-cook="me" aria-pressed="false" data-en="me" data-tr="ben">me</button>
+        </div>
       </div>
     </div>
 
@@ -62,20 +71,12 @@
           <option value="haidilao-xian" data-en="Haidilao, Xi'an" data-tr="Haidilao, Xi'an">Haidilao, Xi'an</option>
         </select>
       </label>
-      <label class="food-filter">
-        <span data-en="Cooked by" data-tr="Yapan">Cooked by</span>
-        <select id="food-cook">
-          <option value="" data-en="Anyone" data-tr="Fark etmez">Anyone</option>
-          <option value="others" data-en="Someone else" data-tr="Başkası">Someone else</option>
-          <option value="me" data-en="Me" data-tr="Ben">Me</option>
-        </select>
-      </label>
     </section>
 
     <p id="food-no-results" class="food-no-results muted" role="status" aria-live="polite" hidden data-en="No foods match these filters." data-tr="Bu filtrelere uygun yemek bulunamadı.">No foods match these filters.</p>
 
     <!-- SECTION 1: cooked by someone else -->
-    <section class="food-section" aria-labelledby="by-others">
+    <section class="food-section" data-section="others" aria-labelledby="by-others">
       <h2 id="by-others" data-en="cooked by someone else" data-tr="başkası tarafından yapıldı">cooked by someone else</h2>
       <div class="food-grid">
         <button class="food-card" type="button" data-open="haidilao-xian" data-country="china" data-place="haidilao-xian" data-cooked-by="others">
@@ -83,13 +84,18 @@
           <span class="food-card-text">
             <span class="card-place" lang="en">Haidilao, Xi'an</span>
             <span class="card-food" data-en="Grilled beef slices" data-tr="Izgara dana dilimleri">Grilled beef slices</span>
-            <span class="card-tag" data-en="cooked by someone else" data-tr="başkası tarafından yapıldı">cooked by someone else</span>
           </span>
         </button>
       </div>
     </section>
 
-    <!-- SECTION 2: cooked by me. Add a section like the one above, with data-cooked-by="me", when there is a dish to show. -->
+    <!-- SECTION 2: cooked by me. Add cards here with data-cooked-by="me". -->
+    <section class="food-section" data-section="me" aria-labelledby="by-me" hidden>
+      <h2 id="by-me" data-en="cooked by me" data-tr="benim tarafımdan yapıldı">cooked by me</h2>
+      <p class="food-empty muted" data-en="Nothing here yet." data-tr="Henüz bir şey yok.">Nothing here yet.</p>
+      <div class="food-grid">
+      </div>
+    </section>
 
     <!-- POP-UP WINDOWS: one per food. Opened by the cards above. -->
     <section class="window food-win" data-id="haidilao-xian" hidden aria-labelledby="w-haidilao-xian">
@@ -102,8 +108,6 @@
         <img class="picture-original" src="images/foodiko/haidilao-xian-bbq.jpg" alt="Two plates of raw marbled beef slices with parsley and three dipping sauces, ready for the grill" width="1200" height="1600" loading="lazy">
         <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
         <p data-en="Haidilao was the chain restaurant I wanted to visit most. We went to its grill section." data-tr="Haidilao en çok ziyaret etmek istediğim zincir restorandı. Izgara bölümüne gittik.">Haidilao was the chain restaurant I wanted to visit most. We went to its grill section.</p>
-        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
-        <p class="muted" data-en="Xi'an, China · August 2026" data-tr="Xi'an, Çin · Ağustos 2026">Xi'an, China · August 2026</p>
       </div>
     </section>
   </main>
@@ -114,46 +118,61 @@
 
   <script src="script.js"></script>
   <script>
-    // Filters apply to the food cards without affecting their detail windows.
+    // The "cooked by" switch shows one section; filters apply to the cards in it.
     (function () {
       var cards = document.querySelectorAll(".food-card");
       var sections = document.querySelectorAll(".food-section");
+      var cookButtons = document.querySelectorAll(".cook-btn");
       var search = document.getElementById("food-search");
       var country = document.getElementById("food-country");
       var place = document.getElementById("food-place");
-      var cook = document.getElementById("food-cook");
       var noResults = document.getElementById("food-no-results");
+      var activeCook = "others";
 
       function applyFilters() {
         var query = search.value.trim().toLowerCase();
         var hasResults = false;
+        var activeHasCards = false;
 
         cards.forEach(function (card) {
-          var matches = (!query || card.textContent.toLowerCase().indexOf(query) !== -1) &&
+          var inActive = card.getAttribute("data-cooked-by") === activeCook;
+          if (inActive) activeHasCards = true;
+          var matches = inActive &&
+            (!query || card.textContent.toLowerCase().indexOf(query) !== -1) &&
             (!country.value || card.getAttribute("data-country") === country.value) &&
-            (!place.value || card.getAttribute("data-place") === place.value) &&
-            (!cook.value || card.getAttribute("data-cooked-by") === cook.value);
-
+            (!place.value || card.getAttribute("data-place") === place.value);
           card.hidden = !matches;
           if (matches) hasResults = true;
         });
 
         sections.forEach(function (section) {
-          var visibleCard = section.querySelector(".food-card:not([hidden])");
-          section.hidden = !visibleCard;
+          section.hidden = section.getAttribute("data-section") !== activeCook;
+          var empty = section.querySelector(".food-empty");
+          if (empty) empty.hidden = !!section.querySelector(".food-card");
         });
-        noResults.hidden = hasResults;
+        // An empty section shows its own "nothing here yet" line instead.
+        noResults.hidden = hasResults || !activeHasCards;
       }
 
+      cookButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCook = btn.getAttribute("data-cook");
+          cookButtons.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          applyFilters();
+        });
+      });
       search.addEventListener("input", applyFilters);
-      [country, place, cook].forEach(function (control) {
+      [country, place].forEach(function (control) {
         control.addEventListener("change", applyFilters);
       });
+      applyFilters();
     })();
 
     // Grid / list switch: changes both sections at once
     (function () {
-      var buttons = document.querySelectorAll(".seg-btn");
+      var buttons = document.querySelectorAll(".seg-btn[data-view]");
       var grids = document.querySelectorAll(".food-grid");
       buttons.forEach(function (btn) {
         btn.addEventListener("click", function () {
