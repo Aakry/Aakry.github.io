@@ -65,10 +65,6 @@
           <option value="person2" data-en="Person 2" data-tr="Kişi 2">Person 2</option>
         </select>
       </label>
-      <label class="food-airplane-filter">
-        <input id="food-airplane-only" type="checkbox">
-        <span data-en="Airplane food only" data-tr="Sadece uçak yemekleri">Airplane food only</span>
-      </label>
     </section>
 
     <p id="food-no-results" class="food-no-results muted" role="status" aria-live="polite" hidden data-en="No foods match these filters." data-tr="Bu filtrelere uygun yemek bulunamadı.">No foods match these filters.</p>
@@ -78,7 +74,7 @@
       <h2 id="by-others" data-en="cooked by person 2" data-tr="kişi 2 tarafından yapıldı">cooked by person 2</h2>
       <div class="food-grid">
 
-        <button class="food-card" type="button" data-open="food1" data-country="country1" data-place="place1" data-cooked-by="person2" data-airplane="false">
+        <button class="food-card" type="button" data-open="food1" data-country="country1" data-place="place1" data-cooked-by="person2">
           <img src="images/foodiko/food1-image1.jpg" alt="Food 1 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 1</span>
@@ -87,7 +83,7 @@
           </span>
         </button>
 
-        <button class="food-card" type="button" data-open="food2" data-country="country2" data-place="place2" data-cooked-by="person2" data-airplane="false">
+        <button class="food-card" type="button" data-open="food2" data-country="country2" data-place="place2" data-cooked-by="person2">
           <img src="images/foodiko/food2-image1.jpg" alt="Food 2 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 2</span>
@@ -96,7 +92,7 @@
           </span>
         </button>
 
-        <button class="food-card" type="button" data-open="food3" data-country="country1" data-place="place3" data-cooked-by="person2" data-airplane="false">
+        <button class="food-card" type="button" data-open="food3" data-country="country1" data-place="place3" data-cooked-by="person2">
           <img src="images/foodiko/food3-image1.jpg" alt="Food 3 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 3</span>
@@ -112,7 +108,7 @@
       <h2 id="by-me" data-en="cooked by person 1" data-tr="kişi 1 tarafından yapıldı">cooked by person 1</h2>
       <div class="food-grid">
 
-        <button class="food-card" type="button" data-open="food4" data-country="country1" data-place="place4" data-cooked-by="person1" data-airplane="false">
+        <button class="food-card" type="button" data-open="food4" data-country="country1" data-place="place4" data-cooked-by="person1">
           <img src="images/foodiko/food4-image1.jpg" alt="Food 4 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 4</span>
@@ -121,7 +117,7 @@
           </span>
         </button>
 
-        <button class="food-card" type="button" data-open="food5" data-country="country1" data-place="place5" data-cooked-by="person1" data-airplane="false">
+        <button class="food-card" type="button" data-open="food5" data-country="country1" data-place="place5" data-cooked-by="person1">
           <img src="images/foodiko/food5-image1.jpg" alt="Food 5 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 5</span>
@@ -130,7 +126,7 @@
           </span>
         </button>
 
-        <button class="food-card" type="button" data-open="food6" data-country="country3" data-place="place6" data-cooked-by="person1" data-airplane="false">
+        <button class="food-card" type="button" data-open="food6" data-country="country3" data-place="place6" data-cooked-by="person1">
           <img src="images/foodiko/food6-image1.jpg" alt="Food 6 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 6</span>
@@ -273,7 +269,6 @@
       var country = document.getElementById("food-country");
       var place = document.getElementById("food-place");
       var cook = document.getElementById("food-cook");
-      var airplaneOnly = document.getElementById("food-airplane-only");
       var noResults = document.getElementById("food-no-results");
 
       function applyFilters() {
@@ -284,8 +279,7 @@
           var matches = (!query || card.textContent.toLowerCase().indexOf(query) !== -1) &&
             (!country.value || card.getAttribute("data-country") === country.value) &&
             (!place.value || card.getAttribute("data-place") === place.value) &&
-            (!cook.value || card.getAttribute("data-cooked-by") === cook.value) &&
-            (!airplaneOnly.checked || card.getAttribute("data-airplane") === "true");
+            (!cook.value || card.getAttribute("data-cooked-by") === cook.value);
 
           card.hidden = !matches;
           if (matches) hasResults = true;
@@ -299,7 +293,7 @@
       }
 
       search.addEventListener("input", applyFilters);
-      [country, place, cook, airplaneOnly].forEach(function (control) {
+      [country, place, cook].forEach(function (control) {
         control.addEventListener("change", applyFilters);
       });
     })();
