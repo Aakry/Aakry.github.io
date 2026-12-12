@@ -6,6 +6,18 @@
   <meta name="description" content="İ. Kayra Orman, electrical and control engineer, also a cook">
   <title>İ. Kayra Orman</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the saved or system theme before the page paints, so dark mode does not flash white.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -45,7 +57,7 @@
       </div>
       <div class="window-body home-body">
         <h1 id="home-title" class="home-title">İ. Kayra Orman</h1>
-        <p class="subtitle" data-en="engineer and also, cook" data-tr=" mühendis ve aynı zamanda aşçı">engineer and also, cook</p>
+        <p class="subtitle" data-en="engineer and also, cook" data-tr="mühendis ve aynı zamanda aşçı">engineer and also, cook</p>
         <p>
           <span data-en="Electrical and Control Engineering @ İTÜ." data-tr="Elektrik ve Kontrol Mühendisliği @ İTÜ.">Electrical and Control Engineering @ İTÜ.</span><br>
           <span data-en="Cooking @ Bilgi Univ." data-tr="Aşçılık @ Bilgi Üniversitesi.">Cooking @ Bilgi Univ.</span>
@@ -64,14 +76,14 @@
       </div>
       <div class="window-body">
         <h2 id="about-title" data-en="About me" data-tr="Hakkımda">About me</h2>
-        <p data-en="I'm an electrical engineer working at Siemens as a Energy Efficiency Engineer. I also voluntearly work on 2 labs at my uni ." data-tr="Elektrik mühendisiyim ve Siemens'de Enerji Verimliliği Mühendisi olarak çalışıyorum. Aynı zamanda üniversitemde 2 laboratuvarında gönüllü olarak çalışıyorum.">I'm an electrical engineer working at Siemens as a Energy Efficiency Engineer. I also voluntearly work on 2 labs at my uni. </p>
+        <p data-en="I'm an electrical engineer working at Siemens as an Energy Efficiency Engineer. I also voluntarily work in 2 labs at my uni." data-tr="Elektrik mühendisiyim ve Siemens'te Enerji Verimliliği Mühendisi olarak çalışıyorum. Aynı zamanda üniversitemdeki 2 laboratuvarda gönüllü olarak çalışıyorum.">I'm an electrical engineer working at Siemens as an Energy Efficiency Engineer. I also voluntarily work in 2 labs at my uni.</p>
         <h3 data-en="Interests" data-tr="İlgi alanları">Interests</h3>
         <ul class="tag-list">
           <li data-en="cooking" data-tr="yemek yapmak">cooking</li>
           <li data-en="fixing broken stuff" data-tr="bozuk şeyleri tamir etmek">fixing broken stuff</li>
           <li data-en="saving potentially working things from the unfixable pile" data-tr="tamir edilemez yığından çalışabilecek şeyleri kurtarmak">saving potentially working things from the unfixable pile</li>
           <li data-en="sewing (hopefully)" data-tr="dikiş (umarım)">sewing (hopefully)</li>
-          <li data-en="skiing(mostly larping)" data-tr="kayak yapmak (dümenden)">skiing(mostly larping)</li>
+          <li data-en="skiing (mostly larping)" data-tr="kayak yapmak (dümenden)">skiing (mostly larping)</li>
         </ul>
       </div>
     </section>
@@ -86,7 +98,7 @@
         <h2 id="pages-title" data-en="Pages" data-tr="Sayfalar">Pages</h2>
         <div class="box-scroll">
           <button class="page-box" type="button" data-open="technical">
-            <img class="page-thumb" src="images/technical.jpg" alt="" width="56" height="56" onerror="this.style.display='none'">
+            <span class="page-thumb page-thumb-icon" aria-hidden="true">⚙</span>
             <span class="page-text">
               <span class="page-name" data-en="Technical (somewhat)" data-tr="Teknik (biraz)">Technical (somewhat)</span>
               <span class="page-desc" data-en="can't promise anything original or interesting." data-tr="orijinal veya ilginç bir şey sunma sözü veremem.">can't promise anything original or interesting.</span>
@@ -114,21 +126,21 @@
             </span>
           </button>
           <button class="page-box" type="button" data-open="soon-1">
-            <img class="page-thumb" src="images/soon-1.jpg" alt="" width="56" height="56" onerror="this.style.display='none'">
+            <span class="page-thumb page-thumb-icon" aria-hidden="true">…</span>
             <span class="page-text">
               <span class="page-name" data-en="COMING SOON" data-tr="YAKINDA">COMING SOON</span>
               <span class="page-desc" data-en="hopefully on other interests." data-tr="umarım başka ilgi alanlarında.">hopefully on other interests.</span>
             </span>
           </button>
           <button class="page-box" type="button" data-open="soon-2">
-            <img class="page-thumb" src="images/soon-2.jpg" alt="" width="56" height="56" onerror="this.style.display='none'">
+            <span class="page-thumb page-thumb-icon" aria-hidden="true">…</span>
             <span class="page-text">
               <span class="page-name" data-en="COMING SOON" data-tr="YAKINDA">COMING SOON</span>
               <span class="page-desc" data-en="hopefully on other interests." data-tr="umarım başka ilgi alanlarında.">hopefully on other interests.</span>
             </span>
           </button>
           <button class="page-box" type="button" data-open="soon-3">
-            <img class="page-thumb" src="images/soon-3.jpg" alt="" width="56" height="56" onerror="this.style.display='none'">
+            <span class="page-thumb page-thumb-icon" aria-hidden="true">…</span>
             <span class="page-text">
               <span class="page-name" data-en="COMING SOON" data-tr="YAKINDA">COMING SOON</span>
               <span class="page-desc" data-en="hopefully on other interests." data-tr="umarım başka ilgi alanlarında.">hopefully on other interests.</span>
