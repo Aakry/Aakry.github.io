@@ -44,6 +44,7 @@
         <select id="picture-country">
           <option value="" data-en="All countries" data-tr="Tüm ülkeler">All countries</option>
           <option value="Türkiye" data-en="Türkiye" data-tr="Türkiye">Türkiye</option>
+          <option value="China" data-en="China" data-tr="Çin">China</option>
         </select>
       </label>
       <label class="food-filter">
@@ -51,6 +52,8 @@
         <select id="picture-city">
           <option value="" data-en="All cities" data-tr="Tüm şehirler">All cities</option>
           <option value="Istanbul" data-en="Istanbul" data-tr="İstanbul">Istanbul</option>
+          <option value="Beijing" data-en="Beijing" data-tr="Pekin">Beijing</option>
+          <option value="Datong" data-en="Datong" data-tr="Datong">Datong</option>
         </select>
       </label>
       <label class="food-filter">
@@ -58,6 +61,11 @@
         <select id="picture-location">
           <option value="" data-en="All locations" data-tr="Tüm konumlar">All locations</option>
           <option value="Istanbul Technical University" data-en="Istanbul Technical University" data-tr="İstanbul Teknik Üniversitesi">Istanbul Technical University</option>
+          <option value="Beijing Ancient Architecture Museum" data-en="Beijing Ancient Architecture Museum" data-tr="Pekin Antik Mimari Müzesi">Beijing Ancient Architecture Museum</option>
+          <option value="Forbidden City (Palace Museum)" data-en="Forbidden City (Palace Museum)" data-tr="Yasak Şehir (Saray Müzesi)">Forbidden City (Palace Museum)</option>
+          <option value="Qiantang Garden restaurant" data-en="Qiantang Garden restaurant" data-tr="Qiantang Garden restoranı">Qiantang Garden restaurant</option>
+          <option value="Temple of Heaven" data-en="Temple of Heaven" data-tr="Cennet Tapınağı">Temple of Heaven</option>
+          <option value="Yungang Grottoes" data-en="Yungang Grottoes" data-tr="Yungang Mağaraları">Yungang Grottoes</option>
         </select>
       </label>
       <label class="food-filter">
@@ -65,6 +73,8 @@
         <select id="picture-theme">
           <option value="" data-en="All themes" data-tr="Tüm temalar">All themes</option>
           <option value="architecture" data-en="Architecture" data-tr="Mimari">Architecture</option>
+          <option value="food" data-en="Food" data-tr="Yemek">Food</option>
+          <option value="sculpture" data-en="Sculpture" data-tr="Heykel">Sculpture</option>
         </select>
       </label>
       <label class="food-filter">
@@ -84,6 +94,41 @@
         <span class="picture-card-caption">
           <strong data-en="Photo 1" data-tr="Fotoğraf 1">Photo 1</strong>
           <span data-en="Istanbul Technical University, Istanbul, Türkiye · Architecture · iPhone 17e" data-tr="İstanbul Teknik Üniversitesi, İstanbul, Türkiye · Mimari · iPhone 17e">Istanbul Technical University, Istanbul, Türkiye · Architecture · iPhone 17e</span>
+        </span>
+      </button>
+      <button class="picture-card" type="button" data-open="photo2" data-country="China" data-city="Beijing" data-location="Forbidden City (Palace Museum)" data-theme="architecture" data-device="iPhone 17e" aria-label="Open Forbidden City" data-en-label="Open Forbidden City" data-tr-label="Yasak Şehir fotoğrafını aç">
+        <img src="images/pictures/forbidden-city-roof-thumb.jpg" alt="" width="250" height="250" loading="lazy">
+        <span class="picture-card-caption">
+          <strong data-en="Forbidden City" data-tr="Yasak Şehir">Forbidden City</strong>
+          <span data-en="Forbidden City (Palace Museum), Beijing, China · Architecture · iPhone 17e" data-tr="Yasak Şehir (Saray Müzesi), Pekin, Çin · Mimari · iPhone 17e">Forbidden City (Palace Museum), Beijing, China · Architecture · iPhone 17e</span>
+        </span>
+      </button>
+      <button class="picture-card" type="button" data-open="photo3" data-country="China" data-city="Datong" data-location="Yungang Grottoes" data-theme="sculpture" data-device="iPhone 17e" aria-label="Open Yungang Grottoes" data-en-label="Open Yungang Grottoes" data-tr-label="Yungang Mağaraları fotoğrafını aç">
+        <img src="images/pictures/yungang-grottoes-thumb.jpg" alt="" width="250" height="250" loading="lazy">
+        <span class="picture-card-caption">
+          <strong data-en="Yungang Grottoes" data-tr="Yungang Mağaraları">Yungang Grottoes</strong>
+          <span data-en="Yungang Grottoes, Datong, China · Sculpture · iPhone 17e" data-tr="Yungang Mağaraları, Datong, Çin · Heykel · iPhone 17e">Yungang Grottoes, Datong, China · Sculpture · iPhone 17e</span>
+        </span>
+      </button>
+      <button class="picture-card" type="button" data-open="photo4" data-country="China" data-city="Beijing" data-location="Temple of Heaven" data-theme="architecture" data-device="iPhone 17e" aria-label="Open Temple of Heaven" data-en-label="Open Temple of Heaven" data-tr-label="Cennet Tapınağı fotoğrafını aç">
+        <img src="images/pictures/temple-of-heaven-roof-thumb.jpg" alt="" width="250" height="250" loading="lazy">
+        <span class="picture-card-caption">
+          <strong data-en="Temple of Heaven" data-tr="Cennet Tapınağı">Temple of Heaven</strong>
+          <span data-en="Temple of Heaven, Beijing, China · Architecture · iPhone 17e" data-tr="Cennet Tapınağı, Pekin, Çin · Mimari · iPhone 17e">Temple of Heaven, Beijing, China · Architecture · iPhone 17e</span>
+        </span>
+      </button>
+      <button class="picture-card" type="button" data-open="photo5" data-country="China" data-city="Beijing" data-location="Beijing Ancient Architecture Museum" data-theme="architecture" data-device="iPhone 17e" aria-label="Open Caisson ceiling" data-en-label="Open Caisson ceiling" data-tr-label="Kasetli tavan fotoğrafını aç">
+        <img src="images/pictures/caisson-ceiling-thumb.jpg" alt="" width="250" height="250" loading="lazy">
+        <span class="picture-card-caption">
+          <strong data-en="Caisson ceiling" data-tr="Kasetli tavan">Caisson ceiling</strong>
+          <span data-en="Beijing Ancient Architecture Museum, Beijing, China · Architecture · iPhone 17e" data-tr="Pekin Antik Mimari Müzesi, Pekin, Çin · Mimari · iPhone 17e">Beijing Ancient Architecture Museum, Beijing, China · Architecture · iPhone 17e</span>
+        </span>
+      </button>
+      <button class="picture-card" type="button" data-open="photo6" data-country="China" data-city="Beijing" data-location="Qiantang Garden restaurant" data-theme="food" data-device="iPhone 17e" aria-label="Open Dinner in Beijing" data-en-label="Open Dinner in Beijing" data-tr-label="Pekin'de akşam yemeği fotoğrafını aç">
+        <img src="images/pictures/qiantang-garden-thumb.jpg" alt="" width="250" height="250" loading="lazy">
+        <span class="picture-card-caption">
+          <strong data-en="Dinner in Beijing" data-tr="Pekin'de akşam yemeği">Dinner in Beijing</strong>
+          <span data-en="Qiantang Garden restaurant, Beijing, China · Food · iPhone 17e" data-tr="Qiantang Garden restoranı, Pekin, Çin · Yemek · iPhone 17e">Qiantang Garden restaurant, Beijing, China · Food · iPhone 17e</span>
         </span>
       </button>
     </section>
@@ -110,6 +155,141 @@
         </dl>
         <h3 data-en="Comment" data-tr="Yorum">Comment</h3>
         <p class="muted" data-en="Add a comment or memory about this photo here." data-tr="Bu fotoğrafla ilgili yorumunu veya anını buraya ekle.">Add a comment or memory about this photo here.</p>
+      </div>
+    </section>
+
+    <section class="window picture-win" data-id="photo2" hidden aria-labelledby="photo2-title">
+      <div class="window-bar">
+        <span class="window-title" data-en="Forbidden City" data-tr="Yasak Şehir">Forbidden City</span>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
+      </div>
+      <div class="window-body picture-detail">
+        <h2 id="photo2-title" data-en="Forbidden City" data-tr="Yasak Şehir">Forbidden City</h2>
+        <img class="picture-original" src="images/pictures/forbidden-city-roof.jpg" alt="Yellow-tiled imperial roof with a row of small guardian figures, Forbidden City" width="1600" height="1200" loading="lazy">
+        <dl class="picture-metadata">
+          <dt data-en="Location" data-tr="Konum">Location</dt>
+          <dd data-en="Forbidden City (Palace Museum)" data-tr="Yasak Şehir (Saray Müzesi)">Forbidden City (Palace Museum)</dd>
+          <dt data-en="City" data-tr="Şehir">City</dt>
+          <dd data-en="Beijing" data-tr="Pekin">Beijing</dd>
+          <dt data-en="Country" data-tr="Ülke">Country</dt>
+          <dd data-en="China" data-tr="Çin">China</dd>
+          <dt data-en="Date" data-tr="Tarih">Date</dt>
+          <dd data-en="August 2026" data-tr="Ağustos 2026">August 2026</dd>
+          <dt data-en="Theme" data-tr="Tema">Theme</dt>
+          <dd data-en="Architecture" data-tr="Mimari">Architecture</dd>
+          <dt data-en="Device" data-tr="Cihaz">Device</dt>
+          <dd>iPhone 17e</dd>
+        </dl>
+        <h3 data-en="Comment" data-tr="Yorum">Comment</h3>
+        <p data-en="Roof guardians lined up under a rainy grey sky." data-tr="Yağmurlu gri gökyüzünün altında sıraya dizilmiş çatı bekçileri.">Roof guardians lined up under a rainy grey sky.</p>
+      </div>
+    </section>
+
+    <section class="window picture-win" data-id="photo3" hidden aria-labelledby="photo3-title">
+      <div class="window-bar">
+        <span class="window-title" data-en="Yungang Grottoes" data-tr="Yungang Mağaraları">Yungang Grottoes</span>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
+      </div>
+      <div class="window-body picture-detail">
+        <h2 id="photo3-title" data-en="Yungang Grottoes" data-tr="Yungang Mağaraları">Yungang Grottoes</h2>
+        <img class="picture-original" src="images/pictures/yungang-grottoes.jpg" alt="Large seated Buddha carved into a sandstone cliff, Yungang Grottoes" width="1600" height="1200" loading="lazy">
+        <dl class="picture-metadata">
+          <dt data-en="Location" data-tr="Konum">Location</dt>
+          <dd data-en="Yungang Grottoes" data-tr="Yungang Mağaraları">Yungang Grottoes</dd>
+          <dt data-en="City" data-tr="Şehir">City</dt>
+          <dd data-en="Datong" data-tr="Datong">Datong</dd>
+          <dt data-en="Country" data-tr="Ülke">Country</dt>
+          <dd data-en="China" data-tr="Çin">China</dd>
+          <dt data-en="Date" data-tr="Tarih">Date</dt>
+          <dd data-en="August 2026" data-tr="Ağustos 2026">August 2026</dd>
+          <dt data-en="Theme" data-tr="Tema">Theme</dt>
+          <dd data-en="Sculpture" data-tr="Heykel">Sculpture</dd>
+          <dt data-en="Device" data-tr="Cihaz">Device</dt>
+          <dd>iPhone 17e</dd>
+        </dl>
+        <h3 data-en="Comment" data-tr="Yorum">Comment</h3>
+        <p data-en="A giant Buddha carved straight into the cliff." data-tr="Doğrudan kayaya oyulmuş dev bir Buda.">A giant Buddha carved straight into the cliff.</p>
+      </div>
+    </section>
+
+    <section class="window picture-win" data-id="photo4" hidden aria-labelledby="photo4-title">
+      <div class="window-bar">
+        <span class="window-title" data-en="Temple of Heaven" data-tr="Cennet Tapınağı">Temple of Heaven</span>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
+      </div>
+      <div class="window-body picture-detail">
+        <h2 id="photo4-title" data-en="Temple of Heaven" data-tr="Cennet Tapınağı">Temple of Heaven</h2>
+        <img class="picture-original" src="images/pictures/temple-of-heaven-roof.jpg" alt="Green-tiled roof with painted eaves under a blue sky, Temple of Heaven" width="1200" height="1600" loading="lazy">
+        <dl class="picture-metadata">
+          <dt data-en="Location" data-tr="Konum">Location</dt>
+          <dd data-en="Temple of Heaven" data-tr="Cennet Tapınağı">Temple of Heaven</dd>
+          <dt data-en="City" data-tr="Şehir">City</dt>
+          <dd data-en="Beijing" data-tr="Pekin">Beijing</dd>
+          <dt data-en="Country" data-tr="Ülke">Country</dt>
+          <dd data-en="China" data-tr="Çin">China</dd>
+          <dt data-en="Date" data-tr="Tarih">Date</dt>
+          <dd data-en="August 2026" data-tr="Ağustos 2026">August 2026</dd>
+          <dt data-en="Theme" data-tr="Tema">Theme</dt>
+          <dd data-en="Architecture" data-tr="Mimari">Architecture</dd>
+          <dt data-en="Device" data-tr="Cihaz">Device</dt>
+          <dd>iPhone 17e</dd>
+        </dl>
+        <h3 data-en="Comment" data-tr="Yorum">Comment</h3>
+        <p data-en="Green tiles against a clear blue sky." data-tr="Masmavi gökyüzüne karşı yeşil kiremitler.">Green tiles against a clear blue sky.</p>
+      </div>
+    </section>
+
+    <section class="window picture-win" data-id="photo5" hidden aria-labelledby="photo5-title">
+      <div class="window-bar">
+        <span class="window-title" data-en="Caisson ceiling" data-tr="Kasetli tavan">Caisson ceiling</span>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
+      </div>
+      <div class="window-body picture-detail">
+        <h2 id="photo5-title" data-en="Caisson ceiling" data-tr="Kasetli tavan">Caisson ceiling</h2>
+        <img class="picture-original" src="images/pictures/caisson-ceiling.jpg" alt="Circular carved wooden caisson ceiling seen from directly below" width="1200" height="1600" loading="lazy">
+        <dl class="picture-metadata">
+          <dt data-en="Location" data-tr="Konum">Location</dt>
+          <dd data-en="Beijing Ancient Architecture Museum" data-tr="Pekin Antik Mimari Müzesi">Beijing Ancient Architecture Museum</dd>
+          <dt data-en="City" data-tr="Şehir">City</dt>
+          <dd data-en="Beijing" data-tr="Pekin">Beijing</dd>
+          <dt data-en="Country" data-tr="Ülke">Country</dt>
+          <dd data-en="China" data-tr="Çin">China</dd>
+          <dt data-en="Date" data-tr="Tarih">Date</dt>
+          <dd data-en="August 2026" data-tr="Ağustos 2026">August 2026</dd>
+          <dt data-en="Theme" data-tr="Tema">Theme</dt>
+          <dd data-en="Architecture" data-tr="Mimari">Architecture</dd>
+          <dt data-en="Device" data-tr="Cihaz">Device</dt>
+          <dd>iPhone 17e</dd>
+        </dl>
+        <h3 data-en="Comment" data-tr="Yorum">Comment</h3>
+        <p data-en="Looking straight up into layers of carved wood." data-tr="Kat kat oyulmuş ahşaba dosdoğru yukarı bakış.">Looking straight up into layers of carved wood.</p>
+      </div>
+    </section>
+
+    <section class="window picture-win" data-id="photo6" hidden aria-labelledby="photo6-title">
+      <div class="window-bar">
+        <span class="window-title" data-en="Dinner in Beijing" data-tr="Pekin'de akşam yemeği">Dinner in Beijing</span>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
+      </div>
+      <div class="window-body picture-detail">
+        <h2 id="photo6-title" data-en="Dinner in Beijing" data-tr="Pekin'de akşam yemeği">Dinner in Beijing</h2>
+        <img class="picture-original" src="images/pictures/qiantang-garden.jpg" alt="Smiling bronze Buddha statue below framed Michelin plaques in a restaurant" width="1200" height="1600" loading="lazy">
+        <dl class="picture-metadata">
+          <dt data-en="Location" data-tr="Konum">Location</dt>
+          <dd data-en="Qiantang Garden restaurant" data-tr="Qiantang Garden restoranı">Qiantang Garden restaurant</dd>
+          <dt data-en="City" data-tr="Şehir">City</dt>
+          <dd data-en="Beijing" data-tr="Pekin">Beijing</dd>
+          <dt data-en="Country" data-tr="Ülke">Country</dt>
+          <dd data-en="China" data-tr="Çin">China</dd>
+          <dt data-en="Date" data-tr="Tarih">Date</dt>
+          <dd data-en="August 2026" data-tr="Ağustos 2026">August 2026</dd>
+          <dt data-en="Theme" data-tr="Tema">Theme</dt>
+          <dd data-en="Food" data-tr="Yemek">Food</dd>
+          <dt data-en="Device" data-tr="Cihaz">Device</dt>
+          <dd>iPhone 17e</dd>
+        </dl>
+        <h3 data-en="Comment" data-tr="Yorum">Comment</h3>
+        <p data-en="A smiling welcome at a Ningbo-cuisine restaurant." data-tr="Ningbo mutfağı sunan bir restoranda gülümseyen bir karşılama.">A smiling welcome at a Ningbo-cuisine restaurant.</p>
       </div>
     </section>
   </main>
