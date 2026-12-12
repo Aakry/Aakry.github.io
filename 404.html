@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 | İ. Kayra Orman</title>
+  <!-- Absolute paths: GitHub Pages serves this page for any missing address, at any depth -->
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the saved or system theme before the page paints, so dark mode does not flash white.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="controls">
+    <button id="lang-toggle" class="icon-btn" type="button" aria-label="Change language">TR</button>
+    <button id="theme-toggle" class="icon-btn" type="button" data-en="Theme" data-tr="Tema">Theme</button>
+  </div>
+
+  <main class="detail">
+    <section class="window window-static" aria-labelledby="nf-title">
+      <div class="window-bar">
+        <span class="window-title" data-en="error.exe" data-tr="hata.exe">error.exe</span>
+        <a class="close-btn" href="/" aria-label="Back to home" data-en-label="Back to home" data-tr-label="Ana sayfaya dön">×</a>
+      </div>
+      <div class="window-body">
+        <p class="notfound-code" aria-hidden="true">404</p>
+        <h1 id="nf-title" data-en="This window does not exist." data-tr="Böyle bir pencere yok.">This window does not exist.</h1>
+        <p data-en="The page you are looking for was moved, deleted, or never existed." data-tr="Aradığın sayfa taşınmış, silinmiş ya da hiç var olmamış.">The page you are looking for was moved, deleted, or never existed.</p>
+        <p><a class="btn" href="/" data-en="back to the desktop" data-tr="masaüstüne dön">back to the desktop</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> İ. Kayra Orman</p>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

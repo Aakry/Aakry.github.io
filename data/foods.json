@@ -1,0 +1,26 @@
+{
+  "_help": "Each food needs images/foodiko/<image>.webp and <image>-thumb.webp (400x220). cookedBy is 'others' or 'me'. 'note' is optional.",
+  "foods": [
+    {
+      "id": "haidilao-xian",
+      "image": "haidilao-xian-bbq",
+      "width": 1050,
+      "height": 1400,
+      "cookedBy": "others",
+      "place": "Haidilao, Xi'an",
+      "country": {
+        "en": "China",
+        "tr": "Çin"
+      },
+      "dish": {
+        "en": "Grilled beef slices",
+        "tr": "Izgara dana dilimleri"
+      },
+      "note": {
+        "en": "Haidilao was the chain restaurant I wanted to visit most. We went to its grill section.",
+        "tr": "Haidilao en çok ziyaret etmek istediğim zincir restorandı. Izgara bölümüne gittik."
+      },
+      "alt": "Two plates of raw marbled beef slices with parsley and three dipping sauces, ready for the grill"
+    }
+  ]
+}

@@ -3,7 +3,8 @@
   --bg: #eef0f4;
   --surface: #ffffff;
   --ink: #2f3440;
-  --muted: #6e7587;
+  --muted: #5b6274;
+  --link: #3f6f99;
   --accent: #7fa7c9;
   --accent-ink: #ffffff;
   --border: #2f3440;
@@ -20,6 +21,7 @@
   --ink: #e8ebf2;
   --muted: #a4abbb;
   --accent: #5d7f9e;
+  --link: #9cc2e3;
   --accent-ink: #ffffff;
   --border: #e8ebf2;
   --shadow: 3px 3px 0 #0e1015;
@@ -40,7 +42,7 @@ body {
   overflow-x: hidden;
 }
 
-a { color: var(--accent); }
+a { color: var(--link); }
 button { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
@@ -863,4 +865,44 @@ summary {
   padding-left: 1.2rem;
   font-size: 0.95rem;
   line-height: 1.5;
+}
+
+/* ===== Contact form status ===== */
+.form-status {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+}
+
+.form-status-ok { color: var(--ink); }
+.form-status-error { color: #c0392b; }
+:root[data-theme="dark"] .form-status-error { color: #ff8a7a; }
+
+/* ===== Photo window: previous / next ===== */
+.picture-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+/* ===== 404 page ===== */
+.window-static {
+  position: relative;
+  margin: 0 auto;
+  left: auto;
+  top: auto;
+}
+
+.notfound-code {
+  font-family: var(--font-ui);
+  font-size: 3rem;
+  line-height: 1;
+  margin: 0 0 0.5rem;
+}
+
+a.close-btn {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
 }
