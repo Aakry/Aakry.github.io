@@ -10,6 +10,7 @@ The site looks like a small retro desktop: icons open draggable windows (about, 
 | --- | --- |
 | `index.html` | Main desktop page with all windows |
 | `technical.html` | Engineering projects and repositories |
+| `events.html` | Events and organizations, with posters and further reading links |
 | `foodiko.html` | Food collection with filters and a grid/list view |
 | `pictures.html` | Photo gallery with filters |
 | `style.css` | All styles; theme colors are at the top |

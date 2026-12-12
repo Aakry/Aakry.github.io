@@ -55,6 +55,10 @@
       el.setAttribute("placeholder", el.getAttribute("data-" + lang + "-placeholder"));
     });
 
+    document.querySelectorAll("[data-" + lang + "-alt]").forEach(function (el) {
+      el.setAttribute("alt", el.getAttribute("data-" + lang + "-alt"));
+    });
+
     // Button that shows the language you can switch TO
     if (langToggle) {
       langToggle.textContent = lang === "tr" ? "EN" : "TR";
