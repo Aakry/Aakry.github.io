@@ -3,8 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="FOODIKO food collection">
-  <title>FOODIKO</title>
+  <meta name="description" content="FOODIKO: foods cooked and tasted by İ. Kayra Orman, with photos and notes.">
+  <title>FOODIKO | İ. Kayra Orman</title>
+  <link rel="canonical" href="https://aakry.github.io/foodiko.html">
+  <link rel="alternate" hreflang="en" href="https://aakry.github.io/foodiko.html">
+  <link rel="alternate" hreflang="tr" href="https://aakry.github.io/foodiko.html?lang=tr">
+  <link rel="alternate" hreflang="x-default" href="https://aakry.github.io/foodiko.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="İ. Kayra Orman">
+  <meta property="og:title" content="FOODIKO | İ. Kayra Orman">
+  <meta property="og:description" content="FOODIKO: foods cooked and tasted by İ. Kayra Orman, with photos and notes.">
+  <meta property="og:url" content="https://aakry.github.io/foodiko.html">
+  <meta property="og:image" content="https://aakry.github.io/images/og/foodiko.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#7fa7c9">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
@@ -61,55 +77,30 @@
         <span data-en="Country" data-tr="Ülke">Country</span>
         <select id="food-country">
           <option value="" data-en="All countries" data-tr="Tüm ülkeler">All countries</option>
-          <option value="china" data-en="China" data-tr="Çin">China</option>
         </select>
       </label>
       <label class="food-filter">
         <span data-en="Restaurant" data-tr="Restoran">Restaurant</span>
         <select id="food-place">
           <option value="" data-en="All restaurants" data-tr="Tüm restoranlar">All restaurants</option>
-          <option value="haidilao-xian" data-en="Haidilao, Xi'an" data-tr="Haidilao, Xi'an">Haidilao, Xi'an</option>
         </select>
       </label>
     </section>
 
     <p id="food-no-results" class="food-no-results muted" role="status" aria-live="polite" hidden data-en="No foods match these filters." data-tr="Bu filtrelere uygun yemek bulunamadı.">No foods match these filters.</p>
 
-    <!-- SECTION 1: cooked by someone else -->
+    <!-- Cards and food windows are built by content.js from data/foods.json -->
     <section class="food-section" data-section="others" aria-labelledby="by-others">
       <h2 id="by-others" data-en="cooked by someone else" data-tr="başkası tarafından yapıldı">cooked by someone else</h2>
-      <div class="food-grid">
-        <button class="food-card" type="button" data-open="haidilao-xian" data-country="china" data-place="haidilao-xian" data-cooked-by="others">
-          <img src="images/foodiko/haidilao-xian-bbq-thumb.jpg" alt="" width="400" height="220" loading="lazy">
-          <span class="food-card-text">
-            <span class="card-place" lang="en">Haidilao, Xi'an</span>
-            <span class="card-food" data-en="Grilled beef slices" data-tr="Izgara dana dilimleri">Grilled beef slices</span>
-          </span>
-        </button>
-      </div>
+      <div class="food-grid"></div>
     </section>
 
-    <!-- SECTION 2: cooked by me. Add cards here with data-cooked-by="me". -->
     <section class="food-section" data-section="me" aria-labelledby="by-me" hidden>
       <h2 id="by-me" data-en="cooked by me" data-tr="benim tarafımdan yapıldı">cooked by me</h2>
       <p class="food-empty muted" data-en="Nothing here yet." data-tr="Henüz bir şey yok.">Nothing here yet.</p>
-      <div class="food-grid">
-      </div>
+      <div class="food-grid"></div>
     </section>
-
-    <!-- POP-UP WINDOWS: one per food. Opened by the cards above. -->
-    <section class="window food-win" data-id="haidilao-xian" hidden aria-labelledby="w-haidilao-xian">
-      <div class="window-bar">
-        <span class="window-title" data-en="Grilled beef slices" data-tr="Izgara dana dilimleri">Grilled beef slices</span>
-        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
-      </div>
-      <div class="window-body">
-        <h2 id="w-haidilao-xian"><span class="card-place" lang="en">Haidilao, Xi'an</span> <span data-en="Grilled beef slices" data-tr="Izgara dana dilimleri">Grilled beef slices</span></h2>
-        <img class="picture-original" src="images/foodiko/haidilao-xian-bbq.jpg" alt="Two plates of raw marbled beef slices with parsley and three dipping sauces, ready for the grill" width="1200" height="1600" loading="lazy">
-        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
-        <p data-en="Haidilao was the chain restaurant I wanted to visit most. We went to its grill section." data-tr="Haidilao en çok ziyaret etmek istediğim zincir restorandı. Izgara bölümüne gittik.">Haidilao was the chain restaurant I wanted to visit most. We went to its grill section.</p>
-      </div>
-    </section>
+    <noscript><p class="muted">This page needs JavaScript. / Bu sayfa için JavaScript gerekiyor.</p></noscript>
   </main>
 
   <footer class="footer">
@@ -117,73 +108,6 @@
   </footer>
 
   <script src="script.js"></script>
-  <script>
-    // The "cooked by" switch shows one section; filters apply to the cards in it.
-    (function () {
-      var cards = document.querySelectorAll(".food-card");
-      var sections = document.querySelectorAll(".food-section");
-      var cookButtons = document.querySelectorAll(".cook-btn");
-      var search = document.getElementById("food-search");
-      var country = document.getElementById("food-country");
-      var place = document.getElementById("food-place");
-      var noResults = document.getElementById("food-no-results");
-      var activeCook = "others";
-
-      function applyFilters() {
-        var query = search.value.trim().toLowerCase();
-        var hasResults = false;
-        var activeHasCards = false;
-
-        cards.forEach(function (card) {
-          var inActive = card.getAttribute("data-cooked-by") === activeCook;
-          if (inActive) activeHasCards = true;
-          var matches = inActive &&
-            (!query || card.textContent.toLowerCase().indexOf(query) !== -1) &&
-            (!country.value || card.getAttribute("data-country") === country.value) &&
-            (!place.value || card.getAttribute("data-place") === place.value);
-          card.hidden = !matches;
-          if (matches) hasResults = true;
-        });
-
-        sections.forEach(function (section) {
-          section.hidden = section.getAttribute("data-section") !== activeCook;
-          var empty = section.querySelector(".food-empty");
-          if (empty) empty.hidden = !!section.querySelector(".food-card");
-        });
-        // An empty section shows its own "nothing here yet" line instead.
-        noResults.hidden = hasResults || !activeHasCards;
-      }
-
-      cookButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          activeCook = btn.getAttribute("data-cook");
-          cookButtons.forEach(function (b) {
-            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-          });
-          applyFilters();
-        });
-      });
-      search.addEventListener("input", applyFilters);
-      [country, place].forEach(function (control) {
-        control.addEventListener("change", applyFilters);
-      });
-      applyFilters();
-    })();
-
-    // Grid / list switch: changes both sections at once
-    (function () {
-      var buttons = document.querySelectorAll(".seg-btn[data-view]");
-      var grids = document.querySelectorAll(".food-grid");
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var list = btn.getAttribute("data-view") === "list";
-          grids.forEach(function (g) { g.classList.toggle("is-list", list); });
-          buttons.forEach(function (b) {
-            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-          });
-        });
-      });
-    })();
-  </script>
+  <script src="content.js"></script>
 </body>
 </html>

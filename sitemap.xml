@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://aakry.github.io/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aakry.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aakry.github.io/?lang=tr"/>
+  </url>
+  <url>
+    <loc>https://aakry.github.io/technical.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aakry.github.io/technical.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aakry.github.io/technical.html?lang=tr"/>
+  </url>
+  <url>
+    <loc>https://aakry.github.io/events.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aakry.github.io/events.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aakry.github.io/events.html?lang=tr"/>
+  </url>
+  <url>
+    <loc>https://aakry.github.io/foodiko.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aakry.github.io/foodiko.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aakry.github.io/foodiko.html?lang=tr"/>
+  </url>
+  <url>
+    <loc>https://aakry.github.io/pictures.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aakry.github.io/pictures.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aakry.github.io/pictures.html?lang=tr"/>
+  </url>
+</urlset>

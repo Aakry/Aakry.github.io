@@ -1,0 +1,340 @@
+{
+  "_help": "Each photo needs images/pictures/<image>.webp and <image>-thumb.webp (scripts/add-photo.py makes both). 'thumb' overrides the thumbnail name. 'theme' must be a key in 'themes'. 'date' and 'note' are optional. Newest photos can go anywhere; the page keeps this order.",
+  "themes": {
+    "architecture": {
+      "en": "Architecture",
+      "tr": "Mimari"
+    },
+    "sculpture": {
+      "en": "Sculpture",
+      "tr": "Heykel"
+    },
+    "food": {
+      "en": "Food",
+      "tr": "Yemek"
+    },
+    "landscape": {
+      "en": "Landscape",
+      "tr": "Manzara"
+    },
+    "night": {
+      "en": "Night",
+      "tr": "Gece"
+    }
+  },
+  "photos": [
+    {
+      "id": "itu",
+      "image": "pictures",
+      "width": 250,
+      "height": 250,
+      "title": {
+        "en": "Istanbul Technical University",
+        "tr": "İstanbul Teknik Üniversitesi"
+      },
+      "location": {
+        "en": "Istanbul Technical University",
+        "tr": "İstanbul Teknik Üniversitesi"
+      },
+      "city": {
+        "en": "Istanbul",
+        "tr": "İstanbul"
+      },
+      "country": {
+        "en": "Türkiye",
+        "tr": "Türkiye"
+      },
+      "theme": "architecture",
+      "alt": "Photo taken at Istanbul Technical University",
+      "thumb": "pictures"
+    },
+    {
+      "id": "forbidden-city-roof",
+      "image": "forbidden-city-roof",
+      "width": 1400,
+      "height": 1050,
+      "title": {
+        "en": "Forbidden City",
+        "tr": "Yasak Şehir"
+      },
+      "location": {
+        "en": "Forbidden City (Palace Museum)",
+        "tr": "Yasak Şehir (Saray Müzesi)"
+      },
+      "city": {
+        "en": "Beijing",
+        "tr": "Pekin"
+      },
+      "country": {
+        "en": "China",
+        "tr": "Çin"
+      },
+      "theme": "architecture",
+      "date": {
+        "en": "August 2026",
+        "tr": "Ağustos 2026"
+      },
+      "note": {
+        "en": "Roof guardians lined up under a rainy grey sky.",
+        "tr": "Yağmurlu gri gökyüzünün altında sıraya dizilmiş çatı bekçileri."
+      },
+      "alt": "Yellow-tiled imperial roof with a row of small guardian figures, Forbidden City"
+    },
+    {
+      "id": "yungang-grottoes",
+      "image": "yungang-grottoes",
+      "width": 1400,
+      "height": 1050,
+      "title": {
+        "en": "Yungang Grottoes",
+        "tr": "Yungang Mağaraları"
+      },
+      "location": {
+        "en": "Yungang Grottoes",
+        "tr": "Yungang Mağaraları"
+      },
+      "city": {
+        "en": "Datong",
+        "tr": "Datong"
+      },
+      "country": {
+        "en": "China",
+        "tr": "Çin"
+      },
+      "theme": "sculpture",
+      "date": {
+        "en": "August 2026",
+        "tr": "Ağustos 2026"
+      },
+      "note": {
+        "en": "A giant Buddha carved straight into the cliff.",
+        "tr": "Doğrudan kayaya oyulmuş dev bir Buda."
+      },
+      "alt": "Large seated Buddha carved into a sandstone cliff, Yungang Grottoes"
+    },
+    {
+      "id": "temple-of-heaven-roof",
+      "image": "temple-of-heaven-roof",
+      "width": 1050,
+      "height": 1400,
+      "title": {
+        "en": "Temple of Heaven",
+        "tr": "Cennet Tapınağı"
+      },
+      "location": {
+        "en": "Temple of Heaven",
+        "tr": "Cennet Tapınağı"
+      },
+      "city": {
+        "en": "Beijing",
+        "tr": "Pekin"
+      },
+      "country": {
+        "en": "China",
+        "tr": "Çin"
+      },
+      "theme": "architecture",
+      "date": {
+        "en": "August 2026",
+        "tr": "Ağustos 2026"
+      },
+      "note": {
+        "en": "Green tiles against a clear blue sky.",
+        "tr": "Masmavi gökyüzüne karşı yeşil kiremitler."
+      },
+      "alt": "Green-tiled roof with painted eaves under a blue sky, Temple of Heaven"
+    },
+    {
+      "id": "caisson-ceiling",
+      "image": "caisson-ceiling",
+      "width": 1050,
+      "height": 1400,
+      "title": {
+        "en": "Caisson ceiling",
+        "tr": "Kasetli tavan"
+      },
+      "location": {
+        "en": "Beijing Ancient Architecture Museum",
+        "tr": "Pekin Antik Mimari Müzesi"
+      },
+      "city": {
+        "en": "Beijing",
+        "tr": "Pekin"
+      },
+      "country": {
+        "en": "China",
+        "tr": "Çin"
+      },
+      "theme": "architecture",
+      "date": {
+        "en": "August 2026",
+        "tr": "Ağustos 2026"
+      },
+      "note": {
+        "en": "Looking straight up into layers of carved wood.",
+        "tr": "Kat kat oyulmuş ahşaba dosdoğru yukarı bakış."
+      },
+      "alt": "Circular carved wooden caisson ceiling seen from directly below"
+    },
+    {
+      "id": "qiantang-garden",
+      "image": "qiantang-garden",
+      "width": 1050,
+      "height": 1400,
+      "title": {
+        "en": "Dinner in Beijing",
+        "tr": "Pekin'de akşam yemeği"
+      },
+      "location": {
+        "en": "Qiantang Garden restaurant",
+        "tr": "Qiantang Garden restoranı"
+      },
+      "city": {
+        "en": "Beijing",
+        "tr": "Pekin"
+      },
+      "country": {
+        "en": "China",
+        "tr": "Çin"
+      },
+      "theme": "food",
+      "date": {
+        "en": "August 2026",
+        "tr": "Ağustos 2026"
+      },
+      "note": {
+        "en": "A smiling welcome at a Ningbo-cuisine restaurant.",
+        "tr": "Ningbo mutfağı sunan bir restoranda gülümseyen bir karşılama."
+      },
+      "alt": "Smiling bronze Buddha statue below framed Michelin plaques in a restaurant"
+    },
+    {
+      "id": "zhangjiakou-wind-farm",
+      "image": "zhangjiakou-wind-farm",
+      "width": 1400,
+      "height": 1050,
+      "title": {
+        "en": "Wind farm",
+        "tr": "Rüzgâr çiftliği"
+      },
+      "location": {
+        "en": "Wind farm near Zhangjiakou",
+        "tr": "Zhangjiakou yakınlarında rüzgâr çiftliği"
+      },
+      "city": {
+        "en": "Zhangjiakou",
+        "tr": "Zhangjiakou"
+      },
+      "country": {
+        "en": "China",
+        "tr": "Çin"
+      },
+      "theme": "landscape",
+      "date": {
+        "en": "August 2026",
+        "tr": "Ağustos 2026"
+      },
+      "note": {
+        "en": "Wind turbines fading into the evening haze.",
+        "tr": "Akşam pusunda kaybolan rüzgâr türbinleri."
+      },
+      "alt": "Rows of wind turbines on hills in evening haze near Zhangjiakou"
+    },
+    {
+      "id": "surselva-mountains",
+      "image": "surselva-mountains",
+      "width": 1400,
+      "height": 1050,
+      "title": {
+        "en": "Surselva valley",
+        "tr": "Surselva vadisi"
+      },
+      "location": {
+        "en": "Surselva valley",
+        "tr": "Surselva vadisi"
+      },
+      "city": {
+        "en": "Ilanz",
+        "tr": "Ilanz"
+      },
+      "country": {
+        "en": "Switzerland",
+        "tr": "İsviçre"
+      },
+      "theme": "landscape",
+      "date": {
+        "en": "August 2026",
+        "tr": "Ağustos 2026"
+      },
+      "note": {
+        "en": "Green meadows and Alpine peaks at dusk.",
+        "tr": "Alacakaranlıkta yeşil çayırlar ve Alp zirveleri."
+      },
+      "alt": "Green meadow in front of forested mountains and rocky peaks in the Swiss Alps"
+    },
+    {
+      "id": "oberalpsee",
+      "image": "oberalpsee",
+      "width": 1050,
+      "height": 1400,
+      "title": {
+        "en": "Oberalpsee",
+        "tr": "Oberalpsee"
+      },
+      "location": {
+        "en": "Oberalpsee, Oberalp Pass",
+        "tr": "Oberalpsee, Oberalp Geçidi"
+      },
+      "city": {
+        "en": "Andermatt",
+        "tr": "Andermatt"
+      },
+      "country": {
+        "en": "Switzerland",
+        "tr": "İsviçre"
+      },
+      "theme": "landscape",
+      "date": {
+        "en": "August 2026",
+        "tr": "Ağustos 2026"
+      },
+      "note": {
+        "en": "A lichen-covered rock by the lake at the top of the pass.",
+        "tr": "Geçidin tepesindeki gölün kıyısında likenli bir kaya."
+      },
+      "alt": "Lichen-covered boulder in front of a mountain lake with rocky peaks, Oberalpsee"
+    },
+    {
+      "id": "maidens-tower-night",
+      "image": "maidens-tower-night",
+      "width": 1050,
+      "height": 1400,
+      "title": {
+        "en": "Maiden's Tower",
+        "tr": "Kız Kulesi"
+      },
+      "location": {
+        "en": "Maiden's Tower",
+        "tr": "Kız Kulesi"
+      },
+      "city": {
+        "en": "Istanbul",
+        "tr": "İstanbul"
+      },
+      "country": {
+        "en": "Türkiye",
+        "tr": "Türkiye"
+      },
+      "theme": "night",
+      "date": {
+        "en": "October 2026",
+        "tr": "Ekim 2026"
+      },
+      "note": {
+        "en": "The tower lit up over the dark Bosphorus.",
+        "tr": "Karanlık Boğaz'ın üzerinde ışıl ışıl kule."
+      },
+      "alt": "Maiden's Tower lit up at night, reflected in the Bosphorus"
+    }
+  ]
+}
