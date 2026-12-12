@@ -683,6 +683,12 @@ summary {
 }
 
 /* ===== FOODIKO page ===== */
+.food-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
 .view-switch {
   display: flex;
   align-items: center;
