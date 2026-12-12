@@ -6,6 +6,18 @@
   <meta name="description" content="FOODIKO food collection">
   <title>FOODIKO</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the saved or system theme before the page paints, so dark mode does not flash white.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -23,11 +35,11 @@
     </header>
 
     <!-- View switch: grid or list. Applies to both sections. -->
-    <div class="view-switch" role="group" aria-label="View">
-      <span class="view-label">view</span>
+    <div class="view-switch" role="group" aria-label="View" data-en-label="View" data-tr-label="Görünüm">
+      <span class="view-label" data-en="view" data-tr="görünüm">view</span>
       <div class="seg">
-        <button class="seg-btn" type="button" data-view="grid" aria-pressed="true">grid</button>
-        <button class="seg-btn" type="button" data-view="list" aria-pressed="false">list</button>
+        <button class="seg-btn" type="button" data-view="grid" aria-pressed="true" data-en="grid" data-tr="ızgara">grid</button>
+        <button class="seg-btn" type="button" data-view="list" aria-pressed="false" data-en="list" data-tr="liste">list</button>
       </div>
     </div>
 
@@ -65,10 +77,6 @@
           <option value="person2" data-en="Person 2" data-tr="Kişi 2">Person 2</option>
         </select>
       </label>
-      <label class="food-airplane-filter">
-        <input id="food-airplane-only" type="checkbox">
-        <span data-en="Airplane food only" data-tr="Sadece uçak yemekleri">Airplane food only</span>
-      </label>
     </section>
 
     <p id="food-no-results" class="food-no-results muted" role="status" aria-live="polite" hidden data-en="No foods match these filters." data-tr="Bu filtrelere uygun yemek bulunamadı.">No foods match these filters.</p>
@@ -78,30 +86,30 @@
       <h2 id="by-others" data-en="cooked by person 2" data-tr="kişi 2 tarafından yapıldı">cooked by person 2</h2>
       <div class="food-grid">
 
-        <button class="food-card" type="button" data-open="food1" data-country="country1" data-place="place1" data-cooked-by="person2" data-airplane="false">
+        <button class="food-card" type="button" data-open="food1" data-country="country1" data-place="place1" data-cooked-by="person2">
           <img src="images/foodiko/food1-image1.jpg" alt="Food 1 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 1</span>
             <span class="card-food">Food 1</span>
-            <span class="card-tag">cooked by person 2</span>
+            <span class="card-tag" data-en="cooked by person 2" data-tr="kişi 2 tarafından yapıldı">cooked by person 2</span>
           </span>
         </button>
 
-        <button class="food-card" type="button" data-open="food2" data-country="country2" data-place="place2" data-cooked-by="person2" data-airplane="false">
+        <button class="food-card" type="button" data-open="food2" data-country="country2" data-place="place2" data-cooked-by="person2">
           <img src="images/foodiko/food2-image1.jpg" alt="Food 2 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 2</span>
             <span class="card-food">Food 2</span>
-            <span class="card-tag">cooked by person 2</span>
+            <span class="card-tag" data-en="cooked by person 2" data-tr="kişi 2 tarafından yapıldı">cooked by person 2</span>
           </span>
         </button>
 
-        <button class="food-card" type="button" data-open="food3" data-country="country1" data-place="place3" data-cooked-by="person2" data-airplane="false">
+        <button class="food-card" type="button" data-open="food3" data-country="country1" data-place="place3" data-cooked-by="person2">
           <img src="images/foodiko/food3-image1.jpg" alt="Food 3 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 3</span>
             <span class="card-food">Food 3</span>
-            <span class="card-tag">cooked by person 2</span>
+            <span class="card-tag" data-en="cooked by person 2" data-tr="kişi 2 tarafından yapıldı">cooked by person 2</span>
           </span>
         </button>
 
@@ -112,30 +120,30 @@
       <h2 id="by-me" data-en="cooked by person 1" data-tr="kişi 1 tarafından yapıldı">cooked by person 1</h2>
       <div class="food-grid">
 
-        <button class="food-card" type="button" data-open="food4" data-country="country1" data-place="place4" data-cooked-by="person1" data-airplane="false">
+        <button class="food-card" type="button" data-open="food4" data-country="country1" data-place="place4" data-cooked-by="person1">
           <img src="images/foodiko/food4-image1.jpg" alt="Food 4 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 4</span>
             <span class="card-food">Food 4</span>
-            <span class="card-tag">cooked by person 1</span>
+            <span class="card-tag" data-en="cooked by person 1" data-tr="kişi 1 tarafından yapıldı">cooked by person 1</span>
           </span>
         </button>
 
-        <button class="food-card" type="button" data-open="food5" data-country="country1" data-place="place5" data-cooked-by="person1" data-airplane="false">
+        <button class="food-card" type="button" data-open="food5" data-country="country1" data-place="place5" data-cooked-by="person1">
           <img src="images/foodiko/food5-image1.jpg" alt="Food 5 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 5</span>
             <span class="card-food">Food 5</span>
-            <span class="card-tag">cooked by person 1</span>
+            <span class="card-tag" data-en="cooked by person 1" data-tr="kişi 1 tarafından yapıldı">cooked by person 1</span>
           </span>
         </button>
 
-        <button class="food-card" type="button" data-open="food6" data-country="country3" data-place="place6" data-cooked-by="person1" data-airplane="false">
+        <button class="food-card" type="button" data-open="food6" data-country="country3" data-place="place6" data-cooked-by="person1">
           <img src="images/foodiko/food6-image1.jpg" alt="Food 6 image 1" width="400" height="220" onerror="this.style.display='none'">
           <span class="food-card-text">
             <span class="card-place">Place 6</span>
             <span class="card-food">Food 6</span>
-            <span class="card-tag">cooked by person 1</span>
+            <span class="card-tag" data-en="cooked by person 1" data-tr="kişi 1 tarafından yapıldı">cooked by person 1</span>
           </span>
         </button>
 
@@ -146,7 +154,7 @@
     <section class="window food-win" data-id="food4" hidden aria-labelledby="w-food4">
       <div class="window-bar">
         <span class="window-title">Food 4</span>
-        <button class="close-btn" type="button" aria-label="Close window">×</button>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
       </div>
       <div class="window-body">
         <h2 id="w-food4"><span class="card-place">Place 4</span> Food 4</h2>
@@ -155,9 +163,9 @@
           <figure><img src="images/foodiko/food4-image2.jpg" alt="Food 4 image 2" onerror="this.parentNode.style.display='none'"></figure>
           <figure><img src="images/foodiko/food4-image3.jpg" alt="Food 4 image 3" onerror="this.parentNode.style.display='none'"></figure>
         </div>
-        <h3>Notes</h3>
+        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
         <p>Food 4 notes go here.</p>
-        <h3>More information</h3>
+        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
         <p class="muted">Additional information for Food 4.</p>
       </div>
     </section>
@@ -165,7 +173,7 @@
     <section class="window food-win" data-id="food5" hidden aria-labelledby="w-food5">
       <div class="window-bar">
         <span class="window-title">Food 5</span>
-        <button class="close-btn" type="button" aria-label="Close window">×</button>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
       </div>
       <div class="window-body">
         <h2 id="w-food5"><span class="card-place">Place 5</span> Food 5</h2>
@@ -174,9 +182,9 @@
           <figure><img src="images/foodiko/food5-image2.jpg" alt="Food 5 image 2" onerror="this.parentNode.style.display='none'"></figure>
           <figure><img src="images/foodiko/food5-image3.jpg" alt="Food 5 image 3" onerror="this.parentNode.style.display='none'"></figure>
         </div>
-        <h3>Notes</h3>
+        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
         <p>Food 5 notes go here.</p>
-        <h3>More information</h3>
+        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
         <p class="muted">Additional information for Food 5.</p>
       </div>
     </section>
@@ -184,7 +192,7 @@
     <section class="window food-win" data-id="food6" hidden aria-labelledby="w-food6">
       <div class="window-bar">
         <span class="window-title">Food 6</span>
-        <button class="close-btn" type="button" aria-label="Close window">×</button>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
       </div>
       <div class="window-body">
         <h2 id="w-food6"><span class="card-place">Place 6</span> Food 6</h2>
@@ -193,9 +201,9 @@
           <figure><img src="images/foodiko/food6-image2.jpg" alt="Food 6 image 2" onerror="this.parentNode.style.display='none'"></figure>
           <figure><img src="images/foodiko/food6-image3.jpg" alt="Food 6 image 3" onerror="this.parentNode.style.display='none'"></figure>
         </div>
-        <h3>Notes</h3>
+        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
         <p>Food 6 notes go here.</p>
-        <h3>More information</h3>
+        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
         <p class="muted">Additional information for Food 6.</p>
       </div>
     </section>
@@ -203,7 +211,7 @@
     <section class="window food-win" data-id="food1" hidden aria-labelledby="w-food1">
       <div class="window-bar">
         <span class="window-title">Food 1</span>
-        <button class="close-btn" type="button" aria-label="Close window">×</button>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
       </div>
       <div class="window-body">
         <h2 id="w-food1"><span class="card-place">Place 1</span> Food 1</h2>
@@ -212,9 +220,9 @@
           <figure><img src="images/foodiko/food1-image2.jpg" alt="Food 1 image 2" onerror="this.parentNode.style.display='none'"></figure>
           <figure><img src="images/foodiko/food1-image3.jpg" alt="Food 1 image 3" onerror="this.parentNode.style.display='none'"></figure>
         </div>
-        <h3>Notes</h3>
+        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
         <p>Food 1 notes go here.</p>
-        <h3>More information</h3>
+        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
         <p class="muted">Additional information for Food 1.</p>
       </div>
     </section>
@@ -222,7 +230,7 @@
     <section class="window food-win" data-id="food2" hidden aria-labelledby="w-food2">
       <div class="window-bar">
         <span class="window-title">Food 2</span>
-        <button class="close-btn" type="button" aria-label="Close window">×</button>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
       </div>
       <div class="window-body">
         <h2 id="w-food2"><span class="card-place">Place 2</span> Food 2</h2>
@@ -231,9 +239,9 @@
           <figure><img src="images/foodiko/food2-image2.jpg" alt="Food 2 image 2" onerror="this.parentNode.style.display='none'"></figure>
           <figure><img src="images/foodiko/food2-image3.jpg" alt="Food 2 image 3" onerror="this.parentNode.style.display='none'"></figure>
         </div>
-        <h3>Notes</h3>
+        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
         <p>Food 2 notes go here.</p>
-        <h3>More information</h3>
+        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
         <p class="muted">Additional information for Food 2.</p>
       </div>
     </section>
@@ -241,7 +249,7 @@
     <section class="window food-win" data-id="food3" hidden aria-labelledby="w-food3">
       <div class="window-bar">
         <span class="window-title">Food 3</span>
-        <button class="close-btn" type="button" aria-label="Close window">×</button>
+        <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
       </div>
       <div class="window-body">
         <h2 id="w-food3"><span class="card-place">Place 3</span> Food 3</h2>
@@ -250,9 +258,9 @@
           <figure><img src="images/foodiko/food3-image2.jpg" alt="Food 3 image 2" onerror="this.parentNode.style.display='none'"></figure>
           <figure><img src="images/foodiko/food3-image3.jpg" alt="Food 3 image 3" onerror="this.parentNode.style.display='none'"></figure>
         </div>
-        <h3>Notes</h3>
+        <h3 data-en="Notes" data-tr="Notlar">Notes</h3>
         <p>Food 3 notes go here.</p>
-        <h3>More information</h3>
+        <h3 data-en="More information" data-tr="Daha fazla bilgi">More information</h3>
         <p class="muted">Additional information for Food 3.</p>
       </div>
     </section>
@@ -260,7 +268,7 @@
   </main>
 
   <footer class="footer">
-    <p>&copy; <span id="year"></span></p>
+    <p>&copy; <span id="year"></span> İ. Kayra Orman</p>
   </footer>
 
   <script src="script.js"></script>
@@ -273,7 +281,6 @@
       var country = document.getElementById("food-country");
       var place = document.getElementById("food-place");
       var cook = document.getElementById("food-cook");
-      var airplaneOnly = document.getElementById("food-airplane-only");
       var noResults = document.getElementById("food-no-results");
 
       function applyFilters() {
@@ -284,8 +291,7 @@
           var matches = (!query || card.textContent.toLowerCase().indexOf(query) !== -1) &&
             (!country.value || card.getAttribute("data-country") === country.value) &&
             (!place.value || card.getAttribute("data-place") === place.value) &&
-            (!cook.value || card.getAttribute("data-cooked-by") === cook.value) &&
-            (!airplaneOnly.checked || card.getAttribute("data-airplane") === "true");
+            (!cook.value || card.getAttribute("data-cooked-by") === cook.value);
 
           card.hidden = !matches;
           if (matches) hasResults = true;
@@ -299,7 +305,7 @@
       }
 
       search.addEventListener("input", applyFilters);
-      [country, place, cook, airplaneOnly].forEach(function (control) {
+      [country, place, cook].forEach(function (control) {
         control.addEventListener("change", applyFilters);
       });
     })();

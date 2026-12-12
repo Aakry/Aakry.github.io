@@ -6,6 +6,18 @@
   <meta name="description" content="TECHNICAL STUFF by İ. Kayra Orman">
   <title>TECHNICAL STUFF | İ. Kayra Orman</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the saved or system theme before the page paints, so dark mode does not flash white.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 <body>
 
