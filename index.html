@@ -78,6 +78,7 @@
           <span data-en="Electrical and Control Engineering @ İTÜ." data-tr="Elektrik ve Kontrol Mühendisliği @ İTÜ.">Electrical and Control Engineering @ İTÜ.</span><br>
           <span data-en="Cooking @ Bilgi Univ." data-tr="Aşçılık @ Bilgi Üniversitesi.">Cooking @ Bilgi Univ.</span>
         </p>
+        <p class="latest" id="latest" hidden></p>
         <p class="home-actions">
           <button class="btn btn-alt" type="button" data-open="faq-contact" data-en="get in touch" data-tr="iletişime geç">get in touch</button>
         </p>
@@ -141,11 +142,11 @@
               <span class="page-desc" data-en="pictures." data-tr="fotoğraflar.">pictures.</span>
             </span>
           </button>
-          <button class="page-box" type="button" data-open="soon-1">
-            <span class="page-thumb page-thumb-icon" aria-hidden="true">…</span>
+          <button class="page-box" type="button" data-open="trips">
+            <span class="page-thumb page-thumb-icon" aria-hidden="true">✈</span>
             <span class="page-text">
-              <span class="page-name" data-en="COMING SOON" data-tr="YAKINDA">COMING SOON</span>
-              <span class="page-desc" data-en="hopefully on other interests." data-tr="umarım başka ilgi alanlarında.">hopefully on other interests.</span>
+              <span class="page-name" data-en="TRIPS" data-tr="GEZİLER">TRIPS</span>
+              <span class="page-desc" data-en="photos and food from each trip, together." data-tr="her gezinin fotoğrafları ve yemekleri bir arada.">photos and food from each trip, together.</span>
             </span>
           </button>
           <button class="page-box" type="button" data-open="soon-2">
@@ -218,7 +219,7 @@
       <div class="window-body">
         <h2 id="technical-title" data-en="Technical (somewhat)" data-tr="TEKNİK ŞEYLER">Technical (somewhat)</h2>
         <p data-en="Engineering projects, code repositories, and simulations." data-tr="Mühendislik projeleri, kod depoları ve simülasyonlar.">Engineering projects, code repositories, and simulations.</p>
-        
+
         <h3 data-en="Q-Learning Cart-Pole" data-tr="Q-Learning Cart-Pole (Ters Sarkaç)">Q-Learning Cart-Pole</h3>
         <p data-en="Reinforcement learning inverted pendulum balancing in Python." data-tr="Python ile ters sarkaç dengeleme için Q-öğrenme pekiştirmeli öğrenme modeli.">Reinforcement learning inverted pendulum balancing in Python.</p>
 
@@ -230,14 +231,15 @@
     </section>
 
     <!-- Placeholder page windows -->
-    <section class="window pos-page" data-id="soon-1" hidden>
+    <!-- TRIPS: filled by content.js from data/trips.json -->
+    <section class="window pos-page" data-id="trips" hidden aria-labelledby="trips-title">
       <div class="window-bar">
-        <span class="window-title">COMING SOON</span>
+        <span class="window-title" data-en="trips" data-tr="geziler">trips</span>
         <button class="close-btn" type="button" aria-label="Close window" data-en-label="Close window" data-tr-label="Pencereyi kapat">×</button>
       </div>
       <div class="window-body">
-        <h2 data-en="COMING SOON" data-tr="YAKINDA">COMING SOON</h2>
-        <p data-en="hopefully on other interests." data-tr="umarım başka ilgi alanlarında.">hopefully on other interests.</p>
+        <h2 id="trips-title" data-en="Trips" data-tr="Geziler">Trips</h2>
+        <ul class="trip-list" id="trip-list"></ul>
       </div>
     </section>
 
@@ -299,7 +301,7 @@
         <p><a href="https://www.linkedin.com/in/ilkerkayraorman/" target="_blank" rel="noopener">LinkedIn</a></p>
 
         <h2 class="section-gap" data-en="Leave a message" data-tr="Mesaj bırak">Leave a message</h2>
-        
+
         <form class="msg-form" action="https://formspree.io/f/mgaarogk" method="POST">
           <label for="msg-name" data-en="name" data-tr="isim">name</label>
           <input id="msg-name" type="text" name="name" maxlength="100" autocomplete="name">
@@ -329,5 +331,8 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="content.js"></script>
+  <!-- Cloudflare Web Analytics: cookieless visitor counts -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5a3efcef1b454856ba163dd62e8990d6"}'></script>
 </body>
 </html>

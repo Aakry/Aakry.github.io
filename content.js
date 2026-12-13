@@ -101,6 +101,31 @@
     }, { className: "muted", role: "alert" }));
   }
 
+  function param(name) {
+    try { return new URLSearchParams(window.location.search).get(name); } catch (e) { return null; }
+  }
+
+  // Pre-select a filter from the address, e.g. pictures.html?trip=china-2026
+  function presetSelect(select, name) {
+    var value = param(name);
+    if (!select || !value) return;
+    Array.prototype.forEach.call(select.options, function (o) {
+      if (o.value === value) select.value = value;
+    });
+  }
+
+  function loadTrips() {
+    return loadJson("data/trips.json").then(function (d) {
+      var byId = {};
+      (d.trips || []).forEach(function (trip) { byId[trip.id] = trip; });
+      return { list: d.trips || [], byId: byId };
+    }).catch(function () { return { list: [], byId: {} }; });
+  }
+
+  function tripLabel(trip) {
+    return joined([trip.name, ", ", trip.period]);
+  }
+
   function refresh(scope) {
     if (window.Site) window.Site.refresh(scope);
   }
@@ -118,10 +143,13 @@
       country: document.getElementById("picture-country"),
       city: document.getElementById("picture-city"),
       location: document.getElementById("picture-location"),
-      theme: document.getElementById("picture-theme")
+      theme: document.getElementById("picture-theme"),
+      trip: document.getElementById("picture-trip")
     };
 
-    loadJson("data/pictures.json").then(function (data) {
+    Promise.all([loadJson("data/pictures.json"), loadTrips()]).then(function (all) {
+      var data = all[0];
+      var trips = all[1];
       var themes = data.themes || {};
       var photos = data.photos || [];
 
@@ -129,6 +157,7 @@
       fillSelect(filters.city, uniqueOptions(photos, function (p) { return p.city.en; }, function (p) { return p.city; }));
       fillSelect(filters.location, uniqueOptions(photos, function (p) { return p.location.en; }, function (p) { return p.location; }));
       fillSelect(filters.theme, uniqueOptions(photos, function (p) { return p.theme; }, function (p) { return themes[p.theme] || p.theme; }));
+      fillSelect(filters.trip, uniqueOptions(photos, function (p) { return trips.byId[p.trip] ? p.trip : null; }, function (p) { return tripLabel(trips.byId[p.trip]); }));
 
       photos.forEach(function (p) {
         var winId = "photo-" + p.id;
@@ -139,7 +168,7 @@
         grid.appendChild(el("button", {
           className: "picture-card", type: "button", "data-open": winId,
           "data-country": p.country.en, "data-city": p.city.en,
-          "data-location": p.location.en, "data-theme": p.theme
+          "data-location": p.location.en, "data-theme": p.theme, "data-trip": p.trip || ""
         }, [
           el("img", { src: thumb, alt: "", width: 250, height: 250, loading: "lazy", decoding: "async" }),
           el("span", { className: "picture-card-caption" }, [
@@ -155,7 +184,8 @@
           [{ en: "City", tr: "Şehir" }, p.city],
           [{ en: "Country", tr: "Ülke" }, p.country],
           [{ en: "Date", tr: "Tarih" }, p.date],
-          [{ en: "Theme", tr: "Tema" }, theme]
+          [{ en: "Theme", tr: "Tema" }, theme],
+          [{ en: "Trip", tr: "Gezi" }, trips.byId[p.trip] ? tripLabel(trips.byId[p.trip]) : null]
         ].forEach(function (row) {
           if (!row[1]) return;
           meta.appendChild(t("dt", row[0]));
@@ -229,6 +259,14 @@
       });
 
       refresh(main);
+
+      // Links like pictures.html?trip=china-2026 or ?photo=oberalpsee
+      Object.keys(filters).forEach(function (key) { presetSelect(filters[key], key); });
+      applyFilters();
+      var photo = param("photo");
+      if (photo && document.querySelector('.window[data-id="photo-' + photo + '"]')) {
+        window.Site.openWindow("photo-" + photo, grid.querySelector('[data-open="photo-' + photo + '"]'));
+      }
     }).catch(function (err) {
       console.error(err);
       showLoadError(grid);
@@ -256,8 +294,12 @@
       });
     });
 
-    loadJson("data/foods.json").then(function (data) {
-      var foods = data.foods || [];
+    var trip = document.getElementById("food-trip");
+
+    Promise.all([loadJson("data/foods.json"), loadTrips()]).then(function (all) {
+      var foods = all[0].foods || [];
+      var trips = all[1];
+      fillSelect(trip, uniqueOptions(foods, function (f) { return trips.byId[f.trip] ? f.trip : null; }, function (f) { return tripLabel(trips.byId[f.trip]); }));
 
       fillSelect(country, uniqueOptions(foods, function (f) { return f.country.en; }, function (f) { return f.country; }));
       fillSelect(place, uniqueOptions(foods, function (f) { return f.place; }, function (f) { return f.place; }));
@@ -269,12 +311,13 @@
 
         grid.appendChild(el("button", {
           className: "food-card", type: "button", "data-open": winId,
-          "data-country": f.country.en, "data-place": f.place, "data-cooked-by": f.cookedBy
+          "data-country": f.country.en, "data-place": f.place, "data-cooked-by": f.cookedBy, "data-trip": f.trip || ""
         }, [
           el("img", { src: "images/foodiko/" + f.image + "-thumb.webp", alt: "", width: 400, height: 220, loading: "lazy", decoding: "async" }),
           el("span", { className: "food-card-text" }, [
             el("span", { className: "card-place", lang: "en", text: f.place }),
-            t("span", f.dish, { className: "card-food" })
+            t("span", f.dish, { className: "card-food" }),
+            t("span", f.country, { className: "card-country" })
           ])
         ]));
 
@@ -309,7 +352,8 @@
           var matches = inActive &&
             (!query || card.textContent.toLowerCase().indexOf(query) !== -1) &&
             (!country.value || card.getAttribute("data-country") === country.value) &&
-            (!place.value || card.getAttribute("data-place") === place.value);
+            (!place.value || card.getAttribute("data-place") === place.value) &&
+            (!trip.value || card.getAttribute("data-trip") === trip.value);
           card.hidden = !matches;
           if (matches) hasResults = true;
         });
@@ -331,8 +375,11 @@
         });
       });
       search.addEventListener("input", applyFilters);
-      [country, place].forEach(function (control) { control.addEventListener("change", applyFilters); });
+      [country, place, trip].forEach(function (control) { control.addEventListener("change", applyFilters); });
 
+      presetSelect(country, "country");
+      presetSelect(place, "place");
+      presetSelect(trip, "trip");
       applyFilters();
       refresh(page);
     }).catch(function (err) {
@@ -341,6 +388,62 @@
       refresh(page);
     });
   }
+
+  /* ===== Home page: "recently added" line and the Trips window ===== */
+  function initHome(latest, tripList) {
+    Promise.all([loadJson("data/pictures.json"), loadJson("data/foods.json"), loadTrips()]).then(function (all) {
+      var photos = all[0].photos || [];
+      var foods = all[1].foods || [];
+      var trips = all[2];
+
+      if (latest) {
+        // The newest entry is the last one in each file
+        var photo = photos[photos.length - 1];
+        var food = foods[foods.length - 1];
+        var parts = [t("span", { en: "New: ", tr: "Yeni: " })];
+        if (photo) parts.push(el("a", { href: "pictures.html?photo=" + encodeURIComponent(photo.id) }, [t("span", photo.title)]));
+        if (photo && food) parts.push(" · ");
+        if (food) parts.push(el("a", { href: "foodiko.html" }, [t("span", food.dish)]));
+        parts.push(" · ");
+        parts.push(el("a", { href: "events.html" }, [t("span", { en: "Inclusive Metaverse Co-creation Lab", tr: "Inclusive Metaverse Co-creation Lab" })]));
+        parts.forEach(function (p) { latest.appendChild(typeof p === "string" ? document.createTextNode(p) : p); });
+        latest.hidden = false;
+      }
+
+      if (tripList) {
+        trips.list.forEach(function (trip) {
+          var nPhotos = photos.filter(function (p) { return p.trip === trip.id; }).length;
+          var nFoods = foods.filter(function (f) { return f.trip === trip.id; }).length;
+          var links = el("p", { className: "trip-links" }, [
+            el("a", { href: "pictures.html?trip=" + encodeURIComponent(trip.id) }, [
+              t("span", { en: nPhotos + " photos", tr: nPhotos + " fotoğraf" })
+            ])
+          ]);
+          if (nFoods) {
+            links.appendChild(document.createTextNode(" · "));
+            links.appendChild(el("a", { href: "foodiko.html?trip=" + encodeURIComponent(trip.id) }, [
+              t("span", { en: nFoods + (nFoods === 1 ? " food" : " foods"), tr: nFoods + " yemek" })
+            ]));
+          }
+          tripList.appendChild(el("li", { className: "trip" }, [
+            el("strong", {}, [t("span", trip.name)]),
+            " ",
+            t("span", trip.period, { className: "muted" }),
+            t("p", trip.summary),
+            links
+          ]));
+        });
+      }
+      refresh(document);
+    }).catch(function (err) {
+      console.error(err);
+      if (tripList) showLoadError(tripList);
+    });
+  }
+
+  var latestEl = document.getElementById("latest");
+  var tripListEl = document.getElementById("trip-list");
+  if (latestEl || tripListEl) initHome(latestEl, tripListEl);
 
   var pictureGrid = document.querySelector(".picture-grid");
   if (pictureGrid) initPictures(pictureGrid);

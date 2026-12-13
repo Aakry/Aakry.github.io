@@ -88,6 +88,8 @@
       langToggle.setAttribute("aria-label", lang === "tr" ? "Dili İngilizce yap" : "Switch to Turkish");
     }
 
+    if (typeof updateTaskbar === "function") updateTaskbar();
+
     if (fromUser) {
       try { localStorage.setItem("lang", lang); } catch (e) {}
       updateUrlLang(lang);
@@ -117,13 +119,16 @@
   function bringToFront(win) {
     topZ += 1;
     win.style.zIndex = topZ;
+    if (taskbar) updateTaskbar();
   }
 
   function openWindow(id, opener) {
     var win = getWindow(id);
     if (!win) return;
     win.hidden = false;
+    win.removeAttribute("data-minimized");
     bringToFront(win);
+    updateTaskbar();
     if (opener) win._opener = opener;
     // Move keyboard focus into the window so it can be read and closed with Escape
     if (!win.hasAttribute("tabindex")) win.setAttribute("tabindex", "-1");
@@ -137,6 +142,9 @@
       return;
     }
     win.hidden = true;
+    win.removeAttribute("data-minimized");
+    win.classList.remove("is-maximized");
+    updateTaskbar();
     var opener = win._opener;
     win._opener = null;
     if (opener && document.body.contains(opener) && !opener.closest("[hidden]")) opener.focus();
@@ -161,7 +169,11 @@
       return;
     }
     var close = e.target.closest(".window button.close-btn");
-    if (close) closeWindow(close.closest(".window"));
+    if (close) { closeWindow(close.closest(".window")); return; }
+    var min = e.target.closest(".window .min-btn");
+    if (min) { minimizeWindow(min.closest(".window")); return; }
+    var max = e.target.closest(".window .max-btn");
+    if (max) toggleMaximize(max.closest(".window"));
   });
 
   /* ===== Notice (home window close attempt) ===== */
@@ -223,6 +235,10 @@
   function initWindow(win) {
     if (win._ready) return;
     win._ready = true;
+    if (isDesktopWindow(win)) {
+      addWindowButtons(win);
+      restorePosition(win);
+    }
 
     // Clicking anywhere in a window brings it to the front
     win.addEventListener("pointerdown", function () { bringToFront(win); });
@@ -233,6 +249,7 @@
 
     bar.addEventListener("pointerdown", function (e) {
       if (smallScreen.matches) return;
+      if (win.classList.contains("is-maximized")) return;
       if (e.target.closest(".close-btn, button, a")) return;
 
       // Switch from centered (transform) to plain pixel positioning before moving
@@ -275,6 +292,7 @@
     function endDrag(e) {
       if (!drag) return;
       win.classList.remove("is-dragging");
+      if (!drag.fixed) savePosition(win);
       try { bar.releasePointerCapture(e.pointerId); } catch (err) {}
       drag = null;
     }
@@ -283,10 +301,136 @@
     bar.addEventListener("pointercancel", endDrag);
   }
 
+  /* ===== Desktop extras (home page only): minimize, maximize, taskbar, saved positions ===== */
+  var taskbar = null;
+  var taskbarList = null;
+  var POS_KEY = "windowPositions";
+
+  function isDesktopWindow(win) {
+    return !!(desktop && desktop.classList.contains("desktop") && desktop.contains(win));
+  }
+
+  function windowName(win) {
+    var title = win.querySelector(".window-title");
+    return title ? title.textContent.trim() : win.getAttribute("data-id");
+  }
+
+  function addWindowButtons(win) {
+    var bar = win.querySelector(".window-bar");
+    var close = bar && bar.querySelector(".close-btn");
+    if (!close || bar.querySelector(".min-btn")) return;
+    var group = document.createElement("span");
+    group.className = "window-buttons";
+    group.innerHTML =
+      '<button class="win-btn min-btn" type="button" aria-label="Minimize window" data-en-label="Minimize window" data-tr-label="Pencereyi simge durumuna küçült">_</button>' +
+      '<button class="win-btn max-btn" type="button" aria-label="Maximize window" data-en-label="Maximize window" data-tr-label="Pencereyi büyüt" aria-pressed="false">□</button>';
+    bar.insertBefore(group, close);
+    group.appendChild(close);
+    translate(group, currentLang);
+  }
+
+  function minimizeWindow(win) {
+    win.setAttribute("data-minimized", "true");
+    win.hidden = true;
+    updateTaskbar();
+    var item = taskbar && taskbar.querySelector('[data-task="' + win.getAttribute("data-id") + '"]');
+    if (item) item.focus();
+  }
+
+  function toggleMaximize(win) {
+    var on = !win.classList.contains("is-maximized");
+    win.classList.toggle("is-maximized", on);
+    var btn = win.querySelector(".max-btn");
+    if (btn) btn.setAttribute("aria-pressed", on ? "true" : "false");
+    bringToFront(win);
+  }
+
+  function readPositions() {
+    try { return JSON.parse(localStorage.getItem(POS_KEY)) || {}; } catch (e) { return {}; }
+  }
+
+  function savePosition(win) {
+    var all = readPositions();
+    all[win.getAttribute("data-id")] = { left: win.style.left, top: win.style.top };
+    try { localStorage.setItem(POS_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+
+  function restorePosition(win) {
+    var pos = readPositions()[win.getAttribute("data-id")];
+    if (!pos || !pos.left) return;
+    win.style.transform = "none";
+    win.style.left = pos.left;
+    win.style.top = pos.top;
+  }
+
+  function resetPositions() {
+    try { localStorage.removeItem(POS_KEY); } catch (e) {}
+    document.querySelectorAll(".window").forEach(function (win) {
+      if (!isDesktopWindow(win)) return;
+      win.style.left = "";
+      win.style.top = "";
+      win.style.transform = "";
+      win.classList.remove("is-maximized");
+    });
+  }
+
+  function updateTaskbar() {
+    if (!taskbarList) return;
+    var front = null;
+    var frontZ = -1;
+    document.querySelectorAll(".window:not([hidden])").forEach(function (w) {
+      var z = parseInt(w.style.zIndex, 10) || 0;
+      if (isDesktopWindow(w) && z >= frontZ) { front = w; frontZ = z; }
+    });
+    taskbarList.innerHTML = "";
+    document.querySelectorAll(".window").forEach(function (win) {
+      if (!isDesktopWindow(win)) return;
+      var minimized = win.getAttribute("data-minimized") === "true";
+      if (win.hidden && !minimized) return;
+      var item = document.createElement("button");
+      item.type = "button";
+      item.className = "task-item" + (minimized ? " is-minimized" : "") + (win === front ? " is-active" : "");
+      item.setAttribute("data-task", win.getAttribute("data-id"));
+      item.setAttribute("aria-pressed", win === front ? "true" : "false");
+      item.textContent = windowName(win);
+      taskbarList.appendChild(item);
+    });
+  }
+
+  function buildTaskbar() {
+    if (!desktop || !desktop.classList.contains("desktop")) return;
+    taskbar = document.createElement("nav");
+    taskbar.className = "taskbar";
+    taskbar.setAttribute("aria-label", "Open windows");
+    taskbar.setAttribute("data-en-label", "Open windows");
+    taskbar.setAttribute("data-tr-label", "Açık pencereler");
+    taskbar.innerHTML =
+      '<div class="task-list"></div>' +
+      '<button class="task-reset" type="button" title="Reset window positions" aria-label="Reset window positions" data-en-label="Reset window positions" data-tr-label="Pencere konumlarını sıfırla">↺</button>';
+    document.body.appendChild(taskbar);
+    document.body.classList.add("has-taskbar");
+    taskbarList = taskbar.querySelector(".task-list");
+    translate(taskbar, currentLang);
+
+    taskbar.addEventListener("click", function (e) {
+      if (e.target.closest(".task-reset")) { resetPositions(); return; }
+      var item = e.target.closest(".task-item");
+      if (!item) return;
+      var win = getWindow(item.getAttribute("data-task"));
+      if (!win) return;
+      if (win.hidden) openWindow(win.getAttribute("data-id"));
+      else if (item.classList.contains("is-active")) minimizeWindow(win);
+      else { bringToFront(win); win.focus({ preventScroll: true }); }
+    });
+  }
+
+  buildTaskbar();
+
   function initWindows() {
     document.querySelectorAll(".window").forEach(initWindow);
   }
   initWindows();
+  updateTaskbar();
 
   /* ===== Contact form: send in the background and thank the sender on the page ===== */
   document.querySelectorAll("form.msg-form").forEach(function (form) {
