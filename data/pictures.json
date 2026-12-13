@@ -1,27 +1,5 @@
 {
-  "_help": "Each photo needs images/pictures/<image>.webp and <image>-thumb.webp (scripts/add-photo.py makes both). 'thumb' overrides the thumbnail name. 'theme' must be a key in 'themes'. 'date' and 'note' are optional. Newest photos can go anywhere; the page keeps this order. 'trip' (optional) is an id from data/trips.json.",
-  "themes": {
-    "architecture": {
-      "en": "Architecture",
-      "tr": "Mimari"
-    },
-    "sculpture": {
-      "en": "Sculpture",
-      "tr": "Heykel"
-    },
-    "food": {
-      "en": "Food",
-      "tr": "Yemek"
-    },
-    "landscape": {
-      "en": "Landscape",
-      "tr": "Manzara"
-    },
-    "night": {
-      "en": "Night",
-      "tr": "Gece"
-    }
-  },
+  "_help": "Each photo needs images/pictures/<image>.webp and <image>-thumb.webp (scripts/add-photo.py makes both). 'thumb' overrides the thumbnail name. 'date', 'note' and 'trip' (an id from data/trips.json) are optional. The last photo in the list is shown as 'New' on the home page.",
   "photos": [
     {
       "id": "itu",
@@ -44,7 +22,6 @@
         "en": "Türkiye",
         "tr": "Türkiye"
       },
-      "theme": "architecture",
       "alt": "Photo taken at Istanbul Technical University",
       "thumb": "pictures"
     },
@@ -69,7 +46,6 @@
         "en": "China",
         "tr": "Çin"
       },
-      "theme": "architecture",
       "date": {
         "en": "August 2026",
         "tr": "Ağustos 2026"
@@ -102,7 +78,6 @@
         "en": "China",
         "tr": "Çin"
       },
-      "theme": "sculpture",
       "date": {
         "en": "August 2026",
         "tr": "Ağustos 2026"
@@ -135,7 +110,6 @@
         "en": "China",
         "tr": "Çin"
       },
-      "theme": "architecture",
       "date": {
         "en": "August 2026",
         "tr": "Ağustos 2026"
@@ -168,7 +142,6 @@
         "en": "China",
         "tr": "Çin"
       },
-      "theme": "architecture",
       "date": {
         "en": "August 2026",
         "tr": "Ağustos 2026"
@@ -201,7 +174,6 @@
         "en": "China",
         "tr": "Çin"
       },
-      "theme": "food",
       "date": {
         "en": "August 2026",
         "tr": "Ağustos 2026"
@@ -234,7 +206,6 @@
         "en": "China",
         "tr": "Çin"
       },
-      "theme": "landscape",
       "date": {
         "en": "August 2026",
         "tr": "Ağustos 2026"
@@ -267,7 +238,6 @@
         "en": "Switzerland",
         "tr": "İsviçre"
       },
-      "theme": "landscape",
       "date": {
         "en": "August 2026",
         "tr": "Ağustos 2026"
@@ -300,7 +270,6 @@
         "en": "Switzerland",
         "tr": "İsviçre"
       },
-      "theme": "landscape",
       "date": {
         "en": "August 2026",
         "tr": "Ağustos 2026"
@@ -333,7 +302,6 @@
         "en": "Türkiye",
         "tr": "Türkiye"
       },
-      "theme": "night",
       "date": {
         "en": "October 2026",
         "tr": "Ekim 2026"
@@ -343,6 +311,130 @@
         "tr": "Karanlık Boğaz'ın üzerinde ışıl ışıl kule."
       },
       "alt": "Maiden's Tower lit up at night, reflected in the Bosphorus"
+    },
+    {
+      "id": "shenzhen-swan-egret",
+      "image": "shenzhen-swan-egret",
+      "width": 1050,
+      "height": 1400,
+      "title": {
+        "en": "Swan and egret",
+        "tr": "Kuğu ve balıkçıl"
+      },
+      "location": {
+        "en": "Tsinghua SIGS campus",
+        "tr": "Tsinghua SIGS kampüsü"
+      },
+      "city": {
+        "en": "Shenzhen",
+        "tr": "Shenzhen"
+      },
+      "country": {
+        "en": "China",
+        "tr": "Çin"
+      },
+      "date": {
+        "en": "October 2026",
+        "tr": "Ekim 2026"
+      },
+      "note": {
+        "en": "A black swan and a great egret sharing the pond.",
+        "tr": "Aynı gölü paylaşan bir kara kuğu ve bir ak balıkçıl."
+      },
+      "alt": "A black swan swimming behind a white egret standing in green water"
+    },
+    {
+      "id": "erzincan-arcade",
+      "image": "erzincan-arcade",
+      "width": 1050,
+      "height": 1400,
+      "title": {
+        "en": "Covered bazaar",
+        "tr": "Kapalı Çarşı"
+      },
+      "location": {
+        "en": "Kapalı Çarşı (Covered Bazaar)",
+        "tr": "Kapalı Çarşı"
+      },
+      "city": {
+        "en": "Erzincan",
+        "tr": "Erzincan"
+      },
+      "country": {
+        "en": "Türkiye",
+        "tr": "Türkiye"
+      },
+      "date": {
+        "en": "October 2026",
+        "tr": "Ekim 2026"
+      },
+      "note": {
+        "en": "Trees growing under the glass roof of the bazaar.",
+        "tr": "Çarşının cam çatısı altında büyüyen ağaçlar."
+      },
+      "alt": "Covered shopping arcade with a curved glass roof, trees in the middle and a parked bicycle"
+    },
+    {
+      "id": "paris-dome-ceiling",
+      "image": "paris-dome-ceiling",
+      "width": 1050,
+      "height": 1400,
+      "title": {
+        "en": "Gloriette de Buffon",
+        "tr": "Gloriette de Buffon"
+      },
+      "location": {
+        "en": "Gloriette de Buffon, Jardin des Plantes",
+        "tr": "Gloriette de Buffon, Jardin des Plantes"
+      },
+      "city": {
+        "en": "Paris",
+        "tr": "Paris"
+      },
+      "country": {
+        "en": "France",
+        "tr": "Fransa"
+      },
+      "date": {
+        "en": "November 2026",
+        "tr": "Kasım 2026"
+      },
+      "note": {
+        "en": "Looking straight up through the iron pavilion.",
+        "tr": "Demir köşkün içinden dosdoğru yukarı bakış."
+      },
+      "alt": "Circular iron lattice roof seen from directly below against a cloudy sky"
+    },
+    {
+      "id": "invalides-dome",
+      "image": "invalides-dome",
+      "width": 1050,
+      "height": 1400,
+      "title": {
+        "en": "Les Invalides",
+        "tr": "Les Invalides"
+      },
+      "location": {
+        "en": "Dôme des Invalides",
+        "tr": "Dôme des Invalides"
+      },
+      "city": {
+        "en": "Paris",
+        "tr": "Paris"
+      },
+      "country": {
+        "en": "France",
+        "tr": "Fransa"
+      },
+      "date": {
+        "en": "November 2026",
+        "tr": "Kasım 2026"
+      },
+      "note": {
+        "en": "The golden dome under a grey November sky.",
+        "tr": "Gri bir kasım gökyüzü altında altın kubbe."
+      },
+      "alt": "Gilded dome of Les Invalides with its classical facade under a cloudy sky"
     }
   ]
 }

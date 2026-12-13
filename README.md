@@ -45,5 +45,5 @@ The site looks like a small retro desktop: icons open draggable windows (about, 
    It writes `images/pictures/oberalpsee.webp` and `oberalpsee-thumb.webp` without any location or camera data,
    and prints the date and GPS position so you can name the place, plus a JSON entry to fill in.
 3. Paste the entry into `data/pictures.json` (or `data/foods.json`), fill in both languages, and push.
-   New countries, cities, places and themes appear in the filters by themselves.
+   New countries, cities, places and trips appear in the filters by themselves.
 4. If you add a new page, also add it to `sitemap.xml`.
