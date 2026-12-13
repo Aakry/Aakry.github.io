@@ -143,37 +143,33 @@
       country: document.getElementById("picture-country"),
       city: document.getElementById("picture-city"),
       location: document.getElementById("picture-location"),
-      theme: document.getElementById("picture-theme"),
       trip: document.getElementById("picture-trip")
     };
 
     Promise.all([loadJson("data/pictures.json"), loadTrips()]).then(function (all) {
       var data = all[0];
       var trips = all[1];
-      var themes = data.themes || {};
       var photos = data.photos || [];
 
       fillSelect(filters.country, uniqueOptions(photos, function (p) { return p.country.en; }, function (p) { return p.country; }));
       fillSelect(filters.city, uniqueOptions(photos, function (p) { return p.city.en; }, function (p) { return p.city; }));
       fillSelect(filters.location, uniqueOptions(photos, function (p) { return p.location.en; }, function (p) { return p.location; }));
-      fillSelect(filters.theme, uniqueOptions(photos, function (p) { return p.theme; }, function (p) { return themes[p.theme] || p.theme; }));
       fillSelect(filters.trip, uniqueOptions(photos, function (p) { return trips.byId[p.trip] ? p.trip : null; }, function (p) { return tripLabel(trips.byId[p.trip]); }));
 
       photos.forEach(function (p) {
         var winId = "photo-" + p.id;
-        var theme = themes[p.theme] || { en: p.theme, tr: p.theme };
         var where = joined([p.location, ", ", p.city, ", ", p.country]);
         var thumb = "images/pictures/" + (p.thumb || p.image + "-thumb") + ".webp";
 
         grid.appendChild(el("button", {
           className: "picture-card", type: "button", "data-open": winId,
           "data-country": p.country.en, "data-city": p.city.en,
-          "data-location": p.location.en, "data-theme": p.theme, "data-trip": p.trip || ""
+          "data-location": p.location.en, "data-trip": p.trip || ""
         }, [
           el("img", { src: thumb, alt: "", width: 250, height: 250, loading: "lazy", decoding: "async" }),
           el("span", { className: "picture-card-caption" }, [
             t("strong", p.title),
-            t("span", joined([where, " · ", theme]))
+            t("span", where)
           ])
         ]));
 
@@ -184,7 +180,6 @@
           [{ en: "City", tr: "Şehir" }, p.city],
           [{ en: "Country", tr: "Ülke" }, p.country],
           [{ en: "Date", tr: "Tarih" }, p.date],
-          [{ en: "Theme", tr: "Tema" }, theme],
           [{ en: "Trip", tr: "Gezi" }, trips.byId[p.trip] ? tripLabel(trips.byId[p.trip]) : null]
         ].forEach(function (row) {
           if (!row[1]) return;
@@ -315,7 +310,7 @@
         }, [
           el("img", { src: "images/foodiko/" + f.image + "-thumb.webp", alt: "", width: 400, height: 220, loading: "lazy", decoding: "async" }),
           el("span", { className: "food-card-text" }, [
-            el("span", { className: "card-place", lang: "en", text: f.place }),
+            el("span", { className: "card-place", lang: f.placeLang || "en", text: f.place }),
             t("span", f.dish, { className: "card-food" }),
             t("span", f.country, { className: "card-country" })
           ])
@@ -323,7 +318,7 @@
 
         var shell = windowShell(winId, f.dish, "food-win");
         shell.body.appendChild(el("h2", { id: shell.titleId }, [
-          el("span", { className: "card-place", lang: "en", text: f.place }),
+          el("span", { className: "card-place", lang: f.placeLang || "en", text: f.place }),
           " ",
           t("span", f.dish)
         ]));

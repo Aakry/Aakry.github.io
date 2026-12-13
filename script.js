@@ -319,10 +319,12 @@
     var bar = win.querySelector(".window-bar");
     var close = bar && bar.querySelector(".close-btn");
     if (!close || bar.querySelector(".min-btn")) return;
+    var locked = win.getAttribute("data-locked") === "true";
     var group = document.createElement("span");
     group.className = "window-buttons";
-    group.innerHTML =
-      '<button class="win-btn min-btn" type="button" aria-label="Minimize window" data-en-label="Minimize window" data-tr-label="Pencereyi simge durumuna küçült">_</button>' +
+    // The home window must stay open, so it cannot be minimized either
+    group.innerHTML = (locked ? "" :
+      '<button class="win-btn min-btn" type="button" aria-label="Minimize window" data-en-label="Minimize window" data-tr-label="Pencereyi simge durumuna küçült">_</button>') +
       '<button class="win-btn max-btn" type="button" aria-label="Maximize window" data-en-label="Maximize window" data-tr-label="Pencereyi büyüt" aria-pressed="false">□</button>';
     bar.insertBefore(group, close);
     group.appendChild(close);
@@ -419,7 +421,7 @@
       var win = getWindow(item.getAttribute("data-task"));
       if (!win) return;
       if (win.hidden) openWindow(win.getAttribute("data-id"));
-      else if (item.classList.contains("is-active")) minimizeWindow(win);
+      else if (item.classList.contains("is-active") && win.getAttribute("data-locked") !== "true") minimizeWindow(win);
       else { bringToFront(win); win.focus({ preventScroll: true }); }
     });
   }

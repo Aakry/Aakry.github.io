@@ -1,5 +1,5 @@
 {
-  "_help": "Each food needs images/foodiko/<image>.webp and <image>-thumb.webp (400x220). cookedBy is 'others' or 'me'. 'note' is optional. 'trip' (optional) is an id from data/trips.json.",
+  "_help": "Each food needs images/foodiko/<image>.webp and <image>-thumb.webp (400x220). cookedBy is 'others' or 'me'. 'note' is optional. 'trip' (optional) is an id from data/trips.json. 'placeLang' is the language of the place name (default 'en'; use 'tr' for Turkish names so capitals are right).",
   "foods": [
     {
       "id": "haidilao-xian",
@@ -22,6 +22,58 @@
       },
       "alt": "Two plates of raw marbled beef slices with parsley and three dipping sauces, ready for the grill",
       "trip": "china-2026"
+    },
+    {
+      "id": "oriental-kopi-klia",
+      "image": "oriental-kopi-klia",
+      "width": 1050,
+      "height": 1400,
+      "cookedBy": "others",
+      "place": "Oriental Kopi, KLIA",
+      "country": {
+        "en": "Malaysia",
+        "tr": "Malezya"
+      },
+      "dish": {
+        "en": "Nasi lemak",
+        "tr": "Nasi lemak"
+      },
+      "alt": "Plate of nasi lemak: coconut rice with a fried egg, fried chicken, peanuts, anchovies, cucumber and sambal"
+    },
+    {
+      "id": "shenzhen-noodles",
+      "image": "shenzhen-noodles",
+      "width": 1050,
+      "height": 1400,
+      "cookedBy": "others",
+      "place": "Jiu Jiu Noodle, Shenzhen",
+      "country": {
+        "en": "China",
+        "tr": "Çin"
+      },
+      "dish": {
+        "en": "Noodles with pork belly and shrimp",
+        "tr": "Domuz pastırmalı ve karidesli erişte"
+      },
+      "alt": "Bowl of stir-fried noodles with pork belly, shrimp and red onion"
+    },
+    {
+      "id": "erzincan-doner",
+      "image": "erzincan-doner",
+      "width": 1050,
+      "height": 1400,
+      "cookedBy": "others",
+      "place": "Kuşoğlu Döner 1948, Erzincan",
+      "country": {
+        "en": "Türkiye",
+        "tr": "Türkiye"
+      },
+      "dish": {
+        "en": "Döner with lavash",
+        "tr": "Lavaşlı döner"
+      },
+      "alt": "Plate of döner meat with rice and lavash, with a side salad and a bowl of yogurt",
+      "placeLang": "tr"
     }
   ]
 }

@@ -96,7 +96,6 @@ def main():
             "location": {"en": "", "tr": ""},
             "city": {"en": "", "tr": ""},
             "country": {"en": "", "tr": ""},
-            "theme": "landscape",
             "date": {"en": "", "tr": ""},
             "note": {"en": "", "tr": ""},
             "alt": ""

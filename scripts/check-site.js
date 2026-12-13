@@ -37,7 +37,6 @@ if (pics) {
     ids.add(p.id);
     ["title", "location", "city", "country"].forEach((k) => bilingual(where, p, k));
     ["date", "note"].forEach((k) => bilingual(where, p, k, true));
-    if (!pics.themes || !pics.themes[p.theme]) errors.push(where + ': theme "' + p.theme + '" is not in "themes"');
     if (p.trip && !tripIds.has(p.trip)) errors.push(where + ': trip "' + p.trip + '" is not in data/trips.json');
     if (!exists("images/pictures/" + p.image + ".webp")) errors.push(where + ": missing images/pictures/" + p.image + ".webp");
     const thumb = (p.thumb || p.image + "-thumb");
