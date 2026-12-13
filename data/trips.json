@@ -1,0 +1,37 @@
+{
+  "_help": "Trips group photos and foods. Give a photo or food \"trip\": \"<id>\" to put it in a trip.",
+  "trips": [
+    {
+      "id": "china-2026",
+      "name": {
+        "en": "China",
+        "tr": "Çin"
+      },
+      "period": {
+        "en": "August 2026",
+        "tr": "Ağustos 2026"
+      },
+      "country": "China",
+      "summary": {
+        "en": "Beijing, Datong, Xi'an and Zhangjiakou: palaces, grottoes and a long-awaited Haidilao.",
+        "tr": "Pekin, Datong, Xi'an ve Zhangjiakou: saraylar, mağaralar ve uzun zamandır beklenen bir Haidilao."
+      }
+    },
+    {
+      "id": "switzerland-2026",
+      "name": {
+        "en": "Switzerland",
+        "tr": "İsviçre"
+      },
+      "period": {
+        "en": "August 2026",
+        "tr": "Ağustos 2026"
+      },
+      "country": "Switzerland",
+      "summary": {
+        "en": "Alpine meadows in Surselva and the lake at the Oberalp Pass.",
+        "tr": "Surselva'da Alp çayırları ve Oberalp Geçidi'ndeki göl."
+      }
+    }
+  ]
+}

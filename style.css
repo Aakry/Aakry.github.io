@@ -906,3 +906,114 @@ a.close-btn {
   place-items: center;
   text-decoration: none;
 }
+
+/* ===== Window buttons: minimize, maximize, close ===== */
+.window-buttons {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.win-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  width: 26px;
+  height: 26px;
+  line-height: 1;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  padding: 0;
+}
+
+.win-btn:hover { background: var(--ink); color: var(--surface); }
+
+.window.is-maximized {
+  position: fixed;
+  top: 3.6rem !important;
+  left: 1rem !important;
+  right: 1rem;
+  bottom: 3.4rem;
+  width: auto;
+  max-height: none;
+  transform: none !important;
+}
+
+/* ===== Taskbar (home page) ===== */
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  background: var(--surface);
+  border-top: 2px solid var(--border);
+  z-index: 2500;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+.task-list {
+  display: flex;
+  gap: 0.4rem;
+  flex: 1;
+  overflow-x: auto;
+}
+
+.task-item,
+.task-reset {
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  padding: 0.15rem 0.6rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.task-item.is-active { background: var(--accent); color: var(--accent-ink); }
+.task-item.is-minimized { opacity: 0.7; font-style: italic; }
+.task-item:hover, .task-reset:hover { background: var(--ink); color: var(--surface); }
+
+body.has-taskbar { padding-bottom: 3rem; }
+
+@media (max-width: 720px) {
+  .taskbar, .win-btn { display: none; }
+  body.has-taskbar { padding-bottom: 0; }
+  .window.is-maximized { position: relative; inset: auto; }
+}
+
+/* ===== Home: recently added ===== */
+.latest {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ===== Trips window ===== */
+.trip-list { list-style: none; margin: 0; padding: 0; }
+.trip { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.trip:last-child { border-bottom: 0; }
+.trip p { margin: 0.3rem 0 0; }
+.trip-links { font-family: var(--font-ui); font-size: 0.95rem; }
+
+/* ===== FOODIKO: country badge on cards ===== */
+.card-country {
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+/* Keep focused or scrolled-to content above the taskbar */
+html:has(body.has-taskbar) { scroll-padding-bottom: 3.5rem; }
+
+/* Desktop windows start ~200-240px down; keep their bottom above the taskbar */
+@media (min-width: 721px) {
+  .has-taskbar .desktop .window:not(.is-maximized) {
+    max-height: max(240px, calc(100vh - 19rem));
+  }
+}

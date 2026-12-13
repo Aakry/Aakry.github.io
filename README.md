@@ -16,10 +16,12 @@ The site looks like a small retro desktop: icons open draggable windows (about, 
 | `404.html` | Page shown for addresses that do not exist |
 | `data/pictures.json` | Every photo on the Pictures page |
 | `data/foods.json` | Every food on the FOODIKO page |
+| `data/trips.json` | Trips that group photos and foods (Trips window, trip filters) |
 | `content.js` | Builds the Pictures and FOODIKO cards, windows and filters from the JSON files |
 | `style.css` | All styles; theme colors are at the top |
 | `script.js` | Theme, language, windows, keyboard support and the contact form, shared by every page |
 | `scripts/add-photo.py` | Converts a photo for the site and strips its metadata |
+| `scripts/check-site.js` | Checks the data, images, local links and sitemap; runs on every push via `.github/workflows/checks.yml` |
 | `images/` | Pictures used by the pages (WebP); `images/og/` holds the link preview images |
 | `sitemap.xml`, `robots.txt` | For search engines |
 
@@ -31,6 +33,10 @@ The site looks like a small retro desktop: icons open draggable windows (about, 
 - To preview locally, run `python3 -m http.server` in this folder and open http://localhost:8000. Opening the files directly does not load the JSON data.
 - The contact form sends to Formspree in the background and shows a thank-you message on the page.
 - Keyboard: Escape closes the front window; on Pictures, the left and right arrow keys move between photos.
+- Home page windows can be minimized to the taskbar, maximized, and dragged; their positions are remembered in the browser (↺ in the taskbar resets them).
+- Links can pre-select filters: `pictures.html?trip=china-2026`, `pictures.html?photo=oberalpsee`, `foodiko.html?country=China`.
+- Before pushing, `node scripts/check-site.js` and `npx html-validate "*.html"` catch most mistakes.
+- Visitor counts: Cloudflare Web Analytics (no cookies) on every page.
 
 ## Adding a photo or a food
 

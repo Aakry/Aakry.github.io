@@ -1,5 +1,5 @@
 {
-  "_help": "Each food needs images/foodiko/<image>.webp and <image>-thumb.webp (400x220). cookedBy is 'others' or 'me'. 'note' is optional.",
+  "_help": "Each food needs images/foodiko/<image>.webp and <image>-thumb.webp (400x220). cookedBy is 'others' or 'me'. 'note' is optional. 'trip' (optional) is an id from data/trips.json.",
   "foods": [
     {
       "id": "haidilao-xian",
@@ -20,7 +20,8 @@
         "en": "Haidilao was the chain restaurant I wanted to visit most. We went to its grill section.",
         "tr": "Haidilao en çok ziyaret etmek istediğim zincir restorandı. Izgara bölümüne gittik."
       },
-      "alt": "Two plates of raw marbled beef slices with parsley and three dipping sauces, ready for the grill"
+      "alt": "Two plates of raw marbled beef slices with parsley and three dipping sauces, ready for the grill",
+      "trip": "china-2026"
     }
   ]
 }

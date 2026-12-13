@@ -85,6 +85,12 @@
           <option value="" data-en="All restaurants" data-tr="Tüm restoranlar">All restaurants</option>
         </select>
       </label>
+      <label class="food-filter">
+        <span data-en="Trip" data-tr="Gezi">Trip</span>
+        <select id="food-trip">
+          <option value="" data-en="All trips" data-tr="Tüm geziler">All trips</option>
+        </select>
+      </label>
     </section>
 
     <p id="food-no-results" class="food-no-results muted" role="status" aria-live="polite" hidden data-en="No foods match these filters." data-tr="Bu filtrelere uygun yemek bulunamadı.">No foods match these filters.</p>
@@ -109,5 +115,7 @@
 
   <script src="script.js"></script>
   <script src="content.js"></script>
+  <!-- Cloudflare Web Analytics: cookieless visitor counts -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5a3efcef1b454856ba163dd62e8990d6"}'></script>
 </body>
 </html>
